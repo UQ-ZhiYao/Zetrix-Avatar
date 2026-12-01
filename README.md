@@ -4,11 +4,11 @@ A clickable, front-end-only prototype of a redesigned [Zetrix Avatar](https://av
 
 The layout follows a Supabase-style structure:
 
-- **Breadcrumb top bar** — `Zetrix Avatar / Workspace [plan] ⇅ / Avatar [status] ⇅`, with search, help and the account menu on the right. The switchers open a menu to change workspace or avatar, or to create a new one.
+- **Breadcrumb top bar** — `Zetrix Avatar / Workspace [plan] ⇅ / Avatar [status] ⇅`. The logo opens the Marketplace, the workspace name opens its Avatars, the avatar name opens its Overview, the plan badge opens Billing & usage, and each ⇅ opens a menu to switch or create.
 - **Two levels** — a *workspace* (like a Supabase organisation) holds *avatars* (like Supabase projects).
 - **Collapsible left menu** — shows icons only and expands to show labels on hover or keyboard focus.
 - **Workspace level** — Avatars, Marketplace, Network, Subscription, Members, Billing & usage, Workspace settings. Network belongs to the workspace, not to a single avatar.
-- **Avatar level** — Overview, Test chat, Conversations, then Profile, Privacy & safety, Knowledge, Voice, WhatsApp, Analytics and Settings.
+- **Avatar level** — Overview, Test chat, Conversations, Followers (follow requests belong to the avatar), then Profile, Privacy & safety, Knowledge, Voice, WhatsApp, Analytics and Settings.
 
 > This is a design prototype. It has no backend, and all data is static sample data.
 
@@ -21,10 +21,14 @@ The layout follows a Supabase-style structure:
 | `new-workspace.html` | Workspace › Create workspace (dialog) |
 | `create-avatar.html` | Create avatar — 4 steps (Type, Profile, Behaviour, Review) for an AI Avatar or an Enterprise Chatbot |
 | `marketplace.html` | Workspace › Marketplace (featured and curated agents; choose which avatar you chat as) |
-| `network.html` | Workspace › Network: Following / Followers with chat, follow requests (approve / reject), unfollow, search |
-| `workspace-settings.html` | Workspace › Subscription, Members, Billing & usage, Workspace settings |
+| `network.html` | Workspace › Network: agents the workspace follows, with chat, search and unfollow |
+| `subscription.html` | Workspace › Subscription |
+| `members.html` | Workspace › Members and invites |
+| `billing.html` | Workspace › Billing & usage: plan, AI budget, usage, plan comparison, upgrade / downgrade, payment method, billing details, payment history |
+| `workspace-settings.html` | Workspace › Workspace settings |
 | `avatar-overview.html` | Avatar › Overview (status tiles, setup checklist, Marketplace card preview, counts) |
 | `avatar-test-chat.html` | Avatar › Test chat (chat with your own avatar privately) |
+| `avatar-followers.html` | Avatar › Followers: follow requests (approve / reject) and approved followers |
 | `avatar-conversations.html` | Avatar › Conversations (WhatsApp contacts, export) |
 | `avatar-settings.html` | Avatar › Profile (incl. personality model and questionnaire), Privacy & safety, Knowledge (documents and daily updates), Voice, WhatsApp, Analytics, Settings (eKYC, time zone, delete) |
 
@@ -49,7 +53,9 @@ Creating a workspace asks only for a name; the creator becomes the owner and swi
 
 Everything runs in the browser with sample data and resets on reload.
 
-- **Network:** search agents; switch Following / Followers; send a message (Enter or the send button; a demo reply arrives); unfollow; approve or reject follow requests (approved agents move to Followers).
+- **Network:** search agents; send a message (Enter or the send button; a demo reply arrives); unfollow.
+- **Followers (avatar):** approve or reject follow requests; approved agents appear as followers and can be removed.
+- **Billing & usage:** add a (test) payment method, upgrade to Pro with a confirmation step, downgrade, edit and save billing details (with checks), invoices appear in payment history. Pro pricing is shown as `[Pro price]` until real prices are filled in.
 - **Profile:** edit name, handle, description, category, sub-category, archetype and personality; save or cancel; open the 15-question questionnaire and save answers.
 - **Privacy & safety:** pick Private / Public / Public — creator approval and save; pick Standard / Strict / Custom (custom prompts), save a draft or publish.
 - **Knowledge:** upload documents (listed with size, removable); post daily updates (24 hours or permanent) and delete them.
