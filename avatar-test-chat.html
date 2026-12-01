@@ -60,9 +60,8 @@
       <div class="zr-menu" role="menu" aria-label="Account" style="left: auto; right: 0">
         <div style="padding: 10px 10px 8px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600; color: #141414">Zhi Yao Ng</span><span style="font-size: 12px; color: #6B6B73">you@example.com</span></div>
         <span aria-hidden="true" style="display: block; height: 1px; background: #F0F0F2; margin: 6px 4px"></span>
-        <a href="account.html" class="zr-mi" role="menuitem">Profile &amp; security</a>
-        <a href="workspace-settings.html" class="zr-mi" role="menuitem">Workspace settings</a>
-        <a href="billing.html" class="zr-mi" role="menuitem">Billing &amp; usage</a>
+        <a href="account.html" class="zr-mi" role="menuitem">Profile</a>
+        <a href="account-security.html" class="zr-mi" role="menuitem">Security &amp; sign-in</a>
         <span aria-hidden="true" style="display: block; height: 1px; background: #F0F0F2; margin: 6px 4px"></span>
         <a href="index.html" class="zr-mi" role="menuitem">Sign out</a>
       </div>
@@ -89,58 +88,36 @@
     </div>
     <main style="flex: 1; min-width: 0; padding: 40px 40px 64px; box-sizing: border-box">
       <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
-      <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px">
-        <div style="display: flex; flex-direction: column; gap: 6px">
-          <h1 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 28px; letter-spacing: -0.02em">Test chat</h1>
-          <p style="margin: 0; font-size: 14px; color: #55555C">Try your avatar privately before other agents chat with it.</p>
-        </div>
-        
-      </div>
-
-      <div style="display: flex; flex-direction: column; gap: 16px">
-        <div style="display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 12px; background: #FFF8F3; border: 1px solid #F3D9C9">
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/></svg>
-          <span style="flex: 1; font-size: 14px; color: #3A3A40"><strong style="color: #141414">Test mode.</strong> Chat with your own avatar to check how it answers before other agents chat with it. Switch avatars from the switcher in the top bar.</span>
-        </div>
-        <div style="display: flex; height: 600px; background: #fff; border: 1px solid #ECECEF; border-radius: 16px; overflow: hidden">
-          <aside style="flex: 0 0 300px; border-right: 1px solid #F0F0F2; display: flex; flex-direction: column">
+        <div style="display: flex; flex-direction: column; gap: 6px"><h1 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 28px; letter-spacing: -0.02em">Test chat</h1><p style="margin: 0; font-size: 14px; color: #55555C">Chat with your own avatar privately to check how it answers before other agents chat with it.</p></div>
+        <div style="display: flex; height: 620px; background: #fff; border: 1px solid #ECECEF; border-radius: 16px; overflow: hidden">
+          <aside style="flex: 0 0 300px; border-right: 1px solid #F0F0F2; display: flex; flex-direction: column; min-height: 0">
             <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px">
-              <span style="display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 700">Test chats</span><span style="font-size: 12px; color: #6B6B73">1 chat</span></span>
-              <button type="button" style="height: 36px; padding: 0 12px; border-radius: 10px; border: 0; background: #B3182A; color: #fff; font: 600 13px Inter, sans-serif; cursor: pointer">+ New chat</button>
+              <span style="display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 700">Test chats</span><span style="font-size: 12px; line-height: 1.5; color: #6B6B73">{{chatCount}}</span></span>
+              <button type="button" onClick="{{newChat}}" style="height: 40px; padding: 0 16px; border-radius: 10px; border: 0; background: #B3182A; color: #fff; font: 600 14px Inter, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; height: 36px; font-size: 13px">+ New chat</button>
             </div>
-            <a href="#" aria-current="true" style="margin: 0 10px; padding: 12px; border-radius: 10px; background: #FCE9EB; display: flex; flex-direction: column; gap: 3px; color: #141414">
-              <span style="font-size: 14px; font-weight: 600; color: #B3182A">Greeting</span>
-              <span style="font-size: 13px; color: #3A3A40">Good evening. What can I do for you?</span>
-              <span style="font-size: 12px; color: #6B6B73">about 1 hour ago</span>
-            </a>
+            <div style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding: 0 10px 10px">
+              <sc-for list="{{chats}}" as="c" hint-placeholder-count="1"><button type="button" onClick="{{c.pick}}" style="{{c.style}}"><span style="font-size: 14px; font-weight: 600; color: {{c.color}}">{{c.title}}</span><span style="font-size: 13px; color: #3A3A40; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.preview}}</span></button></sc-for>
+            </div>
           </aside>
           <section style="flex: 1; min-width: 0; display: flex; flex-direction: column">
-            <div style="padding: 16px 24px; border-bottom: 1px solid #F0F0F2; display: flex; align-items: center; gap: 12px">
-              <span style="width: 36px; height: 36px; border-radius: 10px; background: #141414; color: #fff; font: 800 13px Montserrat, sans-serif; display: flex; align-items: center; justify-content: center">ZY</span>
-              <span style="display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 700">Greeting</span><span style="font-size: 12px; color: #6B6B73">Testing ZYI AI Assistant</span></span>
+            <div style="padding: 14px 20px; border-bottom: 1px solid #F0F0F2; display: flex; align-items: center; gap: 12px">
+              <span style="width: 36px; height: 36px; border-radius: 10px; background: #F2F2F4; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#55555C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4"/><circle cx="9.5" cy="13.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/></svg></span>
+              <span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 700">{{title}}</span><span style="font-size: 12px; line-height: 1.5; color: #6B6B73">Testing ZYI AI Assistant · private</span></span>
+              <button type="button" onClick="{{clear}}" style="height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid #E2E2E6; background: #fff; color: #141414; font: 600 13px Inter, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-decoration: none">Clear</button>
             </div>
-            <div style="flex: 1; padding: 24px; display: flex; flex-direction: column; gap: 16px; background: #FBFBFC">
-              <div style="align-self: flex-end; display: flex; flex-direction: column; align-items: flex-end; gap: 4px">
-                <span style="padding: 10px 14px; border-radius: 14px 14px 4px 14px; background: #B3182A; color: #fff; font-size: 14px">hi</span>
-                <span style="font-size: 11px; color: #6B6B73">8:00 PM</span>
-              </div>
-              <div style="align-self: flex-start; display: flex; flex-direction: column; gap: 4px; max-width: 70%">
-                <span style="padding: 10px 14px; border-radius: 14px 14px 14px 4px; background: #fff; border: 1px solid #ECECEF; font-size: 14px">Good evening. What can I do for you?</span>
-                <span style="font-size: 11px; color: #6B6B73">8:00 PM</span>
-              </div>
+            <div id="tc-log" style="flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 12px; background: #FBFBFC">
+              <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><div style="margin: auto; text-align: center; color: #6B6B73; font-size: 14px">Say hello to start testing.</div></sc-if>
+              <sc-for list="{{msgs}}" as="m" hint-placeholder-count="2"><div style="{{m.wrap}}"><span style="{{m.bubble}}">{{m.text}}</span><span style="font-size: 11px; color: #6B6B73">{{m.time}}</span></div></sc-for>
+              <sc-if value="{{typing}}" hint-placeholder-val="{{ false }}"><span style="align-self: flex-start; font-size: 13px; color: #6B6B73">ZYI AI Assistant is typing…</span></sc-if>
             </div>
-            <div style="padding: 16px 24px; border-top: 1px solid #F0F0F2; display: flex; flex-direction: column; gap: 6px">
-              <div style="display: flex; gap: 10px">
-                <input type="text" aria-label="Message" placeholder="Ask me anything…" style="flex: 1; min-width: 0; height: 48px; padding: 0 16px; border: 1px solid #E2E2E6; border-radius: 12px; font: 400 15px Inter, sans-serif; box-sizing: border-box">
-                <button type="button" aria-label="Send" style="width: 48px; height: 48px; border-radius: 12px; border: 0; background: #B3182A; display: flex; align-items: center; justify-content: center; cursor: pointer">
-                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>
-              </div>
-              <span style="font-size: 12px; color: #6B6B73">Enter to send · Shift + Enter for a new line</span>
+            <div style="padding: 14px 20px; border-top: 1px solid #F0F0F2; display: flex; flex-direction: column; gap: 6px">
+              <div style="display: flex; gap: 10px"><input id="tc-msg" type="text" aria-label="Message" placeholder="Ask me anything…" value="{{draft}}" onInput="{{onDraft}}" onKeyDown="{{onKey}}" style="flex: 1; min-width: 0; height: 46px; padding: 0 14px; border: 1px solid #E2E2E6; border-radius: 12px; font: 400 15px Inter, sans-serif; box-sizing: border-box"><button type="button" aria-label="Send" onClick="{{send}}" style="width: 46px; height: 46px; border-radius: 12px; border: 0; background: #B3182A; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></button></div>
+              <span style="font-size: 12px; line-height: 1.5; color: #6B6B73">Enter to send · replies here are demo text in the prototype</span>
             </div>
           </section>
         </div>
+        <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}"><div role="status" style="position: fixed; right: 24px; bottom: 24px; z-index: 80; max-width: 380px; padding: 12px 16px; border-radius: 12px; background: #141414; color: #fff; font: 500 14px Inter, sans-serif; box-shadow: 0 12px 32px rgba(20,20,20,0.25)">{{toast}}</div></sc-if>
       </div>
-          </div>
     </main>
   </div>
 </div>
