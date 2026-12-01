@@ -11,6 +11,14 @@ input:focus, textarea:focus { outline: none; border-color: #B3182A !important; }
   transition: width .18s ease, box-shadow .18s ease; }
 .zr-nav:hover, .zr-nav:focus-within { width: 240px; box-shadow: 12px 0 32px rgba(20, 20, 20, .08); }
 .zr-item svg { flex: none; }
+
+/* Top-bar switchers (workspace / avatar / chat-as): open while the button or menu has focus */
+.zr-dd { position: relative; }
+.zr-menu { display: none; position: absolute; top: calc(100% + 6px); left: 0; min-width: 260px; background: #fff;
+  border: 1px solid #E6E6EA; border-radius: 12px; box-shadow: 0 12px 32px rgba(20, 20, 20, .12); padding: 6px; z-index: 50; }
+.zr-dd:focus-within .zr-menu { display: block; }
+.zr-mi { display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 10px; border-radius: 8px; font-size: 14px; color: #2A2A2E; text-decoration: none; }
+.zr-mi:hover { background: #F2F2F4; }
 .zr-label { opacity: 0; white-space: nowrap; transition: opacity .12s ease; }
 .zr-nav:hover .zr-label, .zr-nav:focus-within .zr-label { opacity: 1; }
 .zr-item:not([aria-current="page"]):hover { background: #F2F2F4 !important; }
