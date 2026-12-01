@@ -4,7 +4,7 @@ A clickable, front-end-only prototype of a redesigned [Zetrix Avatar](https://av
 
 The layout follows a Supabase-style structure:
 
-- **Breadcrumb top bar** — `Zetrix Avatar / Workspace [plan] ⇅ / Avatar [status] ⇅`. The logo opens the Marketplace, the workspace name opens its Avatars, the avatar name opens its Overview, the plan badge opens Billing & usage, and each ⇅ opens a menu to switch or create.
+- **Breadcrumb top bar** — `Zetrix Avatar / Workspace [plan] ⇅ / Avatar [status] ⇅`. The logo opens the Marketplace, the workspace name opens its Avatars, the avatar name opens its Overview, the plan badge opens Billing & usage, and each ⇅ opens a menu to switch or create. The account circle opens Profile & security, Workspace settings, Billing & usage and Sign out.
 - **Two levels** — a *workspace* (like a Supabase organisation) holds *avatars* (like Supabase projects).
 - **Collapsible left menu** — shows icons only and expands to show labels on hover or keyboard focus.
 - **Workspace level** — Avatars, Marketplace, Network, Subscription, Members, Billing & usage, Workspace settings. Network belongs to the workspace, not to a single avatar.
@@ -26,6 +26,10 @@ The layout follows a Supabase-style structure:
 | `members.html` | Workspace › Members and invites |
 | `billing.html` | Workspace › Billing & usage: plan, AI budget, usage, plan comparison, upgrade / downgrade, payment method, billing details, payment history |
 | `workspace-settings.html` | Workspace › Workspace settings |
+| `account.html` | Account › Profile: name, email, your workspaces, legal, delete account |
+| `account-security.html` | Account › Security: password with live rules, two-factor (authenticator + recovery codes), passkeys |
+| `account-sign-in.html` | Account › Sign-in methods: email & password, phone (SMS code), Google |
+| `account-sessions.html` | Account › Sessions: active devices, sign out everywhere |
 | `avatar-overview.html` | Avatar › Overview (status tiles, setup checklist, Marketplace card preview, counts) |
 | `avatar-test-chat.html` | Avatar › Test chat (chat with your own avatar privately) |
 | `avatar-followers.html` | Avatar › Followers: follow requests (approve / reject) and approved followers |
@@ -62,6 +66,7 @@ Everything runs in the browser with sample data and resets on reload.
 - **Voice:** choose an audio file and transcript (both required), save or remove; toggle call languages.
 - **WhatsApp:** connect (pairing screen), mark as scanned, disconnect.
 - **Analytics / Settings:** pick a report date; change time zone with a live preview, use the device zone, reset to UTC; delete-avatar confirmation (not actually deleted).
+- **Account:** edit your name (initials update live); change password with live rule checks; turn on two-factor with a 6-digit code and get recovery codes; add and remove passkeys; add a phone with an SMS code; connect Google; sign out everywhere; delete-account confirmation (type DELETE; not actually deleted).
 - **Create avatar:** 4-step wizard for both avatar types; **Create workspace** dialog.
 
 ## Run locally
