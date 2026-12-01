@@ -16,7 +16,10 @@ class Component extends DCLogic {
       az: { initials: 'AZ', avStyle: av('#FFF1E6','#C2410C'), name: 'Avatar Zetrix', publisher: 'Avatar Zetrix', desc: 'Official Avatar by Zetrix' },
       ll: { initials: 'LL', avStyle: av('#FDF2F8','#BE185D'), name: 'Lizzie Li', publisher: 'Lizzie Li', desc: 'Miss Universe Hong Kong 2025' }
     };
-    const f = (o) => Object.assign({}, o, { second: 'Follow' });
+    const fol = this.state.fol || { 'Avatar Zetrix': 1, 'PMX AI': 1, 'TS Wong': 1, 'Chloe Lim': 1, 'Lizzie Li': 1 };
+    const f = (o) => { const on = !!fol[o.name]; return Object.assign({}, o, { on: String(on), second: on ? 'Following' : 'Follow',
+      fStyle: 'height:38px;padding:0 14px;border-radius:10px;cursor:pointer;font:600 13px Inter,sans-serif;' + (on ? 'border:1px solid #BFE3CF;background:#E7F5EE;color:#1E7A4C' : 'border:1px solid #E2E2E6;background:#fff;color:#3A3A40'),
+      toggle: () => { const n = Object.assign({}, fol); if (on) delete n[o.name]; else n[o.name] = 1; this.setState({ fol: n, toast: (on ? 'Unfollowed ' : 'Following ') + o.name + (on ? '.' : ' — it’s now in Network and Subscription.') }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2600); } }); };
     const fil = this.state.filter || 'fol';
     const selId = this.state.sel || 'az';
     const big = (o) => o.avStyle.replace('width:52px;height:52px', 'width:72px;height:72px').replace('16px Montserrat', '22px Montserrat');
@@ -49,6 +52,7 @@ class Component extends DCLogic {
       isF: t === 'f', isW: t === 'w', isR: t === 'r',
       tF: t === 'f' ? on : off, tW: t === 'w' ? on : off, bellStyle: t === 'r' ? bellOn : bellOff,
       goF: () => this.setState({ tab: 'f' }), goW: () => this.setState({ tab: 'w' }), goR: () => this.setState({ tab: 'r' }),
+      toast: this.state.toast || '', toastOn: !!this.state.toast,
       picks: [f(P.pmx), f(P.cz), f(P.ts), f(P.ay), f(P.cl), f(P.ud)],
       netList, listEmpty: netList.length === 0, sel, selIsFollow: true,
       cFol: fil === 'fol' ? chipOn : chipOff, cFwr: fil === 'fwr' ? chipOn : chipOff,
