@@ -43,7 +43,18 @@
     </div>
     <button type="button" aria-label="Help" style="width: 36px; height: 36px; margin-left: 6px; border-radius: 50%; border: 1px solid #E6E6EA; background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer">
       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3A3A40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.7-2.5 2-2.5 3.5"/><path d="M12 17h.01"/></svg></button>
-    <button type="button" aria-label="Account menu" style="width: 36px; height: 36px; margin-left: 6px; border-radius: 50%; border: 0; background: #B3182A; color: #fff; font: 700 12px Inter, sans-serif; cursor: pointer">ZY</button>
+    <div class="zr-dd" style="margin-left: 6px">
+      <button type="button" aria-haspopup="menu" aria-label="Account menu" style="width: 36px; height: 36px; border-radius: 50%; border: 0; background: #B3182A; color: #fff; font: 700 12px Inter, sans-serif; cursor: pointer">ZY</button>
+      <div class="zr-menu" role="menu" aria-label="Account" style="left: auto; right: 0">
+        <div style="padding: 10px 10px 8px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600; color: #141414">Zhi Yao Ng</span><span style="font-size: 12px; color: #6B6B73">you@example.com</span></div>
+        <span aria-hidden="true" style="display: block; height: 1px; background: #F0F0F2; margin: 6px 4px"></span>
+        <a href="account.html" class="zr-mi" role="menuitem">Profile &amp; security</a>
+        <a href="workspace-settings.html" class="zr-mi" role="menuitem">Workspace settings</a>
+        <a href="billing.html" class="zr-mi" role="menuitem">Billing &amp; usage</a>
+        <span aria-hidden="true" style="display: block; height: 1px; background: #F0F0F2; margin: 6px 4px"></span>
+        <a href="index.html" class="zr-mi" role="menuitem">Sign out</a>
+      </div>
+    </div>
   </header>
   <div style="display: flex; min-height: calc(100vh - 56px)">
     <div class="zr-slot">
