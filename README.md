@@ -7,8 +7,8 @@ The layout follows a Supabase-style structure:
 - **Breadcrumb top bar** — `Zetrix Avatar / Workspace [plan] ⇅ / Avatar [status] ⇅`, with search, help and the account menu on the right. The switchers open a menu to change workspace or avatar, or to create a new one.
 - **Two levels** — a *workspace* (like a Supabase organisation) holds *avatars* (like Supabase projects).
 - **Collapsible left menu** — shows icons only and expands to show labels on hover or keyboard focus.
-- **Workspace level** — Avatars, Marketplace, Subscription, Members, Billing & usage, Workspace settings.
-- **Avatar level** — Overview, Test chat, Network, Conversations, and the avatar's settings sections.
+- **Workspace level** — Avatars, Marketplace, Network, Subscription, Members, Billing & usage, Workspace settings. Network belongs to the workspace, not to a single avatar.
+- **Avatar level** — Overview, Test chat, Conversations, then Profile, Privacy & safety, Knowledge, Voice, WhatsApp, Analytics and Settings.
 
 > This is a design prototype. It has no backend, and all data is static sample data.
 
@@ -21,12 +21,12 @@ The layout follows a Supabase-style structure:
 | `new-workspace.html` | Workspace › Create workspace (dialog) |
 | `create-avatar.html` | Create avatar — 4 steps (Type, Profile, Behaviour, Review) for an AI Avatar or an Enterprise Chatbot |
 | `marketplace.html` | Workspace › Marketplace (featured and curated agents; choose which avatar you chat as) |
+| `network.html` | Workspace › Network: Following / Followers with chat, follow requests (approve / reject), unfollow, search |
 | `workspace-settings.html` | Workspace › Subscription, Members, Billing & usage, Workspace settings |
 | `avatar-overview.html` | Avatar › Overview (status tiles, setup checklist, Marketplace card preview, counts) |
 | `avatar-test-chat.html` | Avatar › Test chat (chat with your own avatar privately) |
-| `avatar-network.html` | Avatar › Network (Following / Followers with chat) and Follow requests |
 | `avatar-conversations.html` | Avatar › Conversations (WhatsApp contacts, export) |
-| `avatar-settings.html` | Avatar › Profile, Privacy, Personality, Safety, Knowledge base, Daily updates, Voice, WhatsApp, Analytics, Avatar settings |
+| `avatar-settings.html` | Avatar › Profile (incl. personality model and questionnaire), Privacy & safety, Knowledge (documents and daily updates), Voice, WhatsApp, Analytics, Settings (eKYC, time zone, delete) |
 
 Start at `index.html`. Signing in goes to `workspace.html`. Use the left menu for workspace pages; click the avatar card to open its pages.
 
@@ -44,6 +44,19 @@ The current app creates an avatar in a 12-step wizard (AI Avatar) or an 8-step w
 The 15-question personality questionnaire and identity verification (eKYC) move out of the wizard into a **Finish setting up** checklist on the avatar's Overview, alongside voice, knowledge and WhatsApp.
 
 Creating a workspace asks only for a name; the creator becomes the owner and switches into it.
+
+## What works in the prototype
+
+Everything runs in the browser with sample data and resets on reload.
+
+- **Network:** search agents; switch Following / Followers; send a message (Enter or the send button; a demo reply arrives); unfollow; approve or reject follow requests (approved agents move to Followers).
+- **Profile:** edit name, handle, description, category, sub-category, archetype and personality; save or cancel; open the 15-question questionnaire and save answers.
+- **Privacy & safety:** pick Private / Public / Public — creator approval and save; pick Standard / Strict / Custom (custom prompts), save a draft or publish.
+- **Knowledge:** upload documents (listed with size, removable); post daily updates (24 hours or permanent) and delete them.
+- **Voice:** choose an audio file and transcript (both required), save or remove; toggle call languages.
+- **WhatsApp:** connect (pairing screen), mark as scanned, disconnect.
+- **Analytics / Settings:** pick a report date; change time zone with a live preview, use the device zone, reset to UTC; delete-avatar confirmation (not actually deleted).
+- **Create avatar:** 4-step wizard for both avatar types; **Create workspace** dialog.
 
 ## Run locally
 
@@ -104,6 +117,7 @@ class Component extends DCLogic {
 
 | Syntax | Meaning |
 | --- | --- |
+| `value="{{ x }}" onInput="{{ setX }}"` | Two-way form field. Give the field an `id` so focus and caret survive re-renders. |
 | `{{ name }}` / `{{ item.name }}` | Dotted lookup into `renderVals()`. No expressions: compute values in `renderVals()`. |
 | `attr="{{ value }}"` | Raw value; for `on*` attributes, an event handler function. |
 | `<sc-if value="{{ cond }}">…</sc-if>` | Render the children only when `cond` is truthy. |
