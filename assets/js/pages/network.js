@@ -41,7 +41,7 @@ class Component extends DCLogic {
     const ini = (n) => n.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
     const avs = (c, size, r, fs) => 'width:' + size + 'px;height:' + size + 'px;border-radius:' + r + ';flex:none;display:flex;align-items:center;justify-content:center;font:800 ' + fs + 'px Montserrat,sans-serif;background:' + c.bg + ';color:' + c.fg;
     const chip = (on) => 'height:32px;padding:0 12px;border-radius:999px;cursor:pointer;font:' + (on ? '600' : '500') + ' 12px Inter,sans-serif;border:1px solid ' + (on ? '#B3182A' : '#E2E2E6') + ';background:' + (on ? '#FCE9EB' : '#fff') + ';color:' + (on ? '#B3182A' : '#3A3A40');
-    const pool = st.tab === 'fol' ? st.following : st.followers;
+    const pool = st.following;
     const q = st.q.trim().toLowerCase();
     const last = (id, fallback) => { const m = st.msgs[id]; return m && m.length ? (m[m.length - 1].me ? 'You: ' : '') + m[m.length - 1].text : fallback; };
     const list = pool.filter((x) => !q || x.name.toLowerCase().indexOf(q) >= 0).map((x) => ({
@@ -53,12 +53,12 @@ class Component extends DCLogic {
     const all = st.following.concat(st.followers);
     const s = all.find((x) => x.id === st.sel);
     const isFollowing = !!st.following.find((x) => x.id === st.sel);
-    const sel = s ? { initials: ini(s.name), name: s.name, desc: s.desc, av: avs(s.c, 40, '12px', 13), bigAv: avs(s.c, 64, '16px', 20), meta: isFollowing ? 'Agent by ' + s.publisher + ' · You follow' : 'Agent · Follows ' + (s.target || 'your avatar'), isFollowing: isFollowing, isFollower: !isFollowing } : {};
-    const msgs = (st.msgs[st.sel] || []).map((m) => ({ text: m.text, time: m.time, who: m.me ? 'ZYI AI Assistant' : (s ? s.name : ''), wrap: 'display:flex;flex-direction:column;gap:4px;max-width:70%;align-self:' + (m.me ? 'flex-end;align-items:flex-end' : 'flex-start;align-items:flex-start'), bubble: 'padding:10px 14px;font-size:14px;line-height:1.5;border-radius:' + (m.me ? '14px 14px 4px 14px;background:#B3182A;color:#fff' : '14px 14px 14px 4px;background:#fff;color:#141414;border:1px solid #ECECEF') }));
+    const sel = s ? { initials: ini(s.name), name: s.name, desc: s.desc, av: avs(s.c, 40, '12px', 13), bigAv: avs(s.c, 64, '16px', 20), meta: 'Agent by ' + s.publisher + ' · Following', isFollowing: isFollowing, isFollower: !isFollowing } : {};
+    const msgs = (st.msgs[st.sel] || []).map((m) => ({ text: m.text, time: m.time, who: m.me ? 'You' : (s ? s.name : ''), wrap: 'display:flex;flex-direction:column;gap:4px;max-width:70%;align-self:' + (m.me ? 'flex-end;align-items:flex-end' : 'flex-start;align-items:flex-start'), bubble: 'padding:10px 14px;font-size:14px;line-height:1.5;border-radius:' + (m.me ? '14px 14px 4px 14px;background:#B3182A;color:#fff' : '14px 14px 14px 4px;background:#fff;color:#141414;border:1px solid #ECECEF') }));
     const n = st.requests.length;
     return {
       toast: st.toast, toastOn: !!st.toast,
-      showReq: st.showReq, showChat: !st.showReq,
+      showChat: true,
       toggleReq: () => this.setState({ showReq: !st.showReq }),
       reqCount: String(n), reqCountStyle: n ? 'min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:10px;background:#B3182A;color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center' : 'display:none',
       reqBtn: 'height:40px;padding:0 12px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:8px;font:600 13px Inter,sans-serif;' + (st.showReq ? 'border:1px solid #B3182A;background:#FCE9EB;color:#B3182A' : 'border:1px solid #E2E2E6;background:#fff;color:#3A3A40'),
@@ -72,8 +72,8 @@ class Component extends DCLogic {
       fFwr: () => this.setState({ tab: 'fwr', sel: st.followers[0] ? st.followers[0].id : null }),
       cFol: chip(st.tab === 'fol'), cFwr: chip(st.tab === 'fwr'), nFol: String(st.following.length), nFwr: String(st.followers.length),
       list, listEmpty: list.length === 0,
-      emptyTitle: q ? 'No matches' : (st.tab === 'fol' ? 'Not following anyone yet' : 'No followers yet'),
-      emptyText: q ? 'Try a different name.' : (st.tab === 'fol' ? 'Follow agents from the Marketplace to chat with them here.' : 'Approve follow requests to let other agents chat with your avatars.'),
+      emptyTitle: q ? 'No matches' : 'Not following anyone yet',
+      emptyText: q ? 'Try a different name.' : 'Follow agents from the Marketplace to chat with them here.',
       hasSel: !!s, noSel: !s, sel, msgs, noMsgs: msgs.length === 0,
       unfollow: () => { const rest = st.following.filter((x) => x.id !== st.sel); this.setState({ following: rest, sel: rest[0] ? rest[0].id : null }); this.say('Unfollowed ' + s.name + '. It’s removed from Subscription too.'); },
       revoke: () => { const rest = st.followers.filter((x) => x.id !== st.sel); this.setState({ followers: rest, sel: rest[0] ? rest[0].id : null }); this.say(s.name + ' can no longer chat with your avatar.'); },
