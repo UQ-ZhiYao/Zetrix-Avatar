@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zetrix Avatar — Create avatar</title>
+  <link rel="icon" type="image/png" href="assets/img/avatar-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <style>
+    body{margin:0;background:#FAFAFA}
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <template id="view">
+<div style="min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #141414; background: #FAFAFA">
+  <header style="height: 56px; background: #fff; border-bottom: 1px solid #ECECEF; display: flex; align-items: center; gap: 6px; padding: 0 16px; box-sizing: border-box; position: relative; z-index: 40">
+    <a href="workspace.html" aria-label="Zetrix Avatar home" style="display: flex; align-items: center; gap: 8px; padding: 0 6px; color: #141414">
+      <img src="assets/img/avatar-mark.png" alt="" style="width: 28px; height: 28px">
+      <span style="font-weight: 800; font-size: 16px; letter-spacing: -0.01em; white-space: nowrap">Zetrix <span style="color: #B3182A">Avatar</span></span>
+    </a>
+    <span aria-hidden="true" style="color: #D0D0D6; font-size: 20px; font-weight: 300">/</span>
+    <div class="zr-dd">
+      <button type="button" aria-haspopup="menu" aria-label="Switch workspace" style="height: 36px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; display: flex; align-items: center; gap: 8px; cursor: pointer; font-family: Inter, sans-serif; color: #141414">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#55555C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M10 21v-4h4v4"/></svg><span style="font-size: 14px; font-weight: 600">Zhi Yao Ng</span><span style="font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #55555C; background: #F2F2F4; border: 1px solid #E2E2E6; padding: 2px 7px; border-radius: 6px">FREE</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A8A92" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l4-4 4 4"/><path d="M8 15l4 4 4-4"/></svg>
+      </button>
+        <div class="zr-menu" role="menu" aria-label="Workspaces">
+          <span style="display: block; padding: 8px 10px 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6B73">Workspaces</span>
+          <a href="workspace.html" class="zr-mi" role="menuitem"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#55555C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M10 21v-4h4v4"/></svg><span style="flex: 1">Zhi Yao Ng <span style="color: #6B6B73">· Personal</span></span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B3182A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a>
+          <span aria-hidden="true" style="display: block; height: 1px; background: #F0F0F2; margin: 6px 4px"></span>
+          <a href="new-workspace.html" class="zr-mi" role="menuitem" style="color: #B3182A; font-weight: 600"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B3182A" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>New workspace</a>
+          <a href="workspace-settings.html" class="zr-mi" role="menuitem">Workspace settings</a>
+        </div>
+    </div>
+    
+    <div style="flex: 1"></div>
+    <div style="height: 36px; width: 220px; margin-left: 16px; padding: 0 10px; border: 1px solid #E6E6EA; border-radius: 10px; display: flex; align-items: center; gap: 8px; box-sizing: border-box; color: #6B6B73; font-size: 13px">
+      <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B6B73" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span style="flex: 1">Search…</span><span style="font-size: 11px; color: #8A8A92">Ctrl K</span>
+    </div>
+    <button type="button" aria-label="Help" style="width: 36px; height: 36px; border-radius: 50%; border: 1px solid #E6E6EA; background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3A3A40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.7-2.5 2-2.5 3.5"/><path d="M12 17h.01"/></svg></button>
+    <button type="button" aria-label="Account menu" style="width: 36px; height: 36px; margin-left: 4px; border-radius: 50%; border: 0; background: #B3182A; color: #fff; font: 700 12px Inter, sans-serif; cursor: pointer">ZY</button>
+  </header>
+  <div style="display: flex; min-height: calc(100vh - 56px)">
+    <div class="zr-slot">
+    <nav aria-label="Workspace" class="zr-nav" style="background: #fff; border-right: 1px solid #ECECEF; padding: 12px 0; display: flex; flex-direction: column; gap: 4px; box-sizing: border-box">
+      <a href="workspace.html" class="zr-item" title="Avatars" aria-current="page" style="display: flex; align-items: center; gap: 14px; width: calc(100% - 20px); height: 40px; margin: 0 10px; padding: 0 12px; box-sizing: border-box; border: 0; border-radius: 10px; cursor: pointer; text-decoration: none; font: 500 14px Inter, sans-serif; flex: none; color: #B3182A; background: #FCE9EB; font-weight: 600"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4"/><circle cx="9.5" cy="13.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/></svg><span class="zr-label">Avatars</span></a>
+      <a href="marketplace.html" class="zr-item" title="Marketplace" style="display: flex; align-items: center; gap: 14px; width: calc(100% - 20px); height: 40px; margin: 0 10px; padding: 0 12px; box-sizing: border-box; border: 0; border-radius: 10px; cursor: pointer; text-decoration: none; font: 500 14px Inter, sans-serif; flex: none; color: #3A3A40; background: transparent; font-weight: 500"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12h-13z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="zr-label">Marketplace</span></a>
+      <a href="workspace-settings.html" class="zr-item" title="Subscription" style="display: flex; align-items: center; gap: 14px; width: calc(100% - 20px); height: 40px; margin: 0 10px; padding: 0 12px; box-sizing: border-box; border: 0; border-radius: 10px; cursor: pointer; text-decoration: none; font: 500 14px Inter, sans-serif; flex: none; color: #3A3A40; background: transparent; font-weight: 500"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 10h16"/><path d="M8 15h3"/></svg><span class="zr-label">Subscription</span></a>
+      <span aria-hidden="true" style="width: calc(100% - 20px); margin: 6px 10px; height: 1px; background: #ECECEF; flex: none"></span>
+      <a href="workspace-settings.html" class="zr-item" title="Members" style="display: flex; align-items: center; gap: 14px; width: calc(100% - 20px); height: 40px; margin: 0 10px; padding: 0 12px; box-sizing: border-box; border: 0; border-radius: 10px; cursor: pointer; text-decoration: none; font: 500 14px Inter, sans-serif; flex: none; color: #3A3A40; background: transparent; font-weight: 500"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 3.5 6"/></svg><span class="zr-label">Members</span></a>
+      <a href="workspace-settings.html" class="zr-item" title="Billing &amp; usage" style="display: flex; align-items: center; gap: 14px; width: calc(100% - 20px); height: 40px; margin: 0 10px; padding: 0 12px; box-sizing: border-box; border: 0; border-radius: 10px; cursor: pointer; text-decoration: none; font: 500 14px Inter, sans-serif; flex: none; color: #3A3A40; background: transparent; font-weight: 500"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg><span class="zr-label">Billing &amp; usage</span></a>
+      <a href="workspace-settings.html" class="zr-item" title="Workspace settings" style="display: flex; align-items: center; gap: 14px; width: calc(100% - 20px); height: 40px; margin: 0 10px; padding: 0 12px; box-sizing: border-box; border: 0; border-radius: 10px; cursor: pointer; text-decoration: none; font: 500 14px Inter, sans-serif; flex: none; color: #3A3A40; background: transparent; font-weight: 500"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M4.9 4.9l2.1 2.1"/><path d="M17 17l2.1 2.1"/><path d="M2 12h3"/><path d="M19 12h3"/><path d="M4.9 19.1L7 17"/><path d="M17 7l2.1-2.1"/></svg><span class="zr-label">Workspace settings</span></a>
+    </nav>
+    </div>
+    <main style="flex: 1; min-width: 0; padding: 48px 40px 64px; box-sizing: border-box">
+      <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+        <a href="workspace.html" style="align-self: flex-start; font-size: 13px; font-weight: 600">← Avatars</a>
+        <div style="display: flex; flex-direction: column; gap: 6px; margin-top: -8px">
+          <h1 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 28px; letter-spacing: -0.02em">Create an avatar</h1>
+          <p style="margin: 0; font-size: 14px; color: #55555C">Four short steps. Everything else can be finished from the avatar’s Overview after it’s created.</p>
+        </div>
+        <div style="display: flex; gap: 24px; align-items: flex-start">
+          <nav aria-label="Steps" style="flex: 0 0 260px; background: #fff; border: 1px solid #ECECEF; border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 4px">
+              <button type="button" onClick="{{go1}}" style="{{s1Row}}">
+                <span style="{{s1Dot}}">{{s1Mark}}</span>
+                <span style="display: flex; flex-direction: column; gap: 2px; text-align: left"><span style="font-size: 14px; font-weight: 600; color: #141414">Type</span><span style="font-size: 12px; color: #6B6B73">AI avatar or enterprise chatbot</span></span>
+              </button>
+              <button type="button" onClick="{{go2}}" style="{{s2Row}}">
+                <span style="{{s2Dot}}">{{s2Mark}}</span>
+                <span style="display: flex; flex-direction: column; gap: 2px; text-align: left"><span style="font-size: 14px; font-weight: 600; color: #141414">Profile</span><span style="font-size: 12px; color: #6B6B73">Image, name and personality</span></span>
+              </button>
+              <button type="button" onClick="{{go3}}" style="{{s3Row}}">
+                <span style="{{s3Dot}}">{{s3Mark}}</span>
+                <span style="display: flex; flex-direction: column; gap: 2px; text-align: left"><span style="font-size: 14px; font-weight: 600; color: #141414">Behaviour</span><span style="font-size: 12px; color: #6B6B73">Safety, time zone, knowledge</span></span>
+              </button>
+              <button type="button" onClick="{{go4}}" style="{{s4Row}}">
+                <span style="{{s4Dot}}">{{s4Mark}}</span>
+                <span style="display: flex; flex-direction: column; gap: 2px; text-align: left"><span style="font-size: 14px; font-weight: 600; color: #141414">Review</span><span style="font-size: 12px; color: #6B6B73">Check and submit</span></span>
+              </button>
+          </nav>
+          <section style="flex: 1; min-width: 0; background: #fff; border: 1px solid #ECECEF; border-radius: 16px; display: flex; flex-direction: column">
+            <div style="padding: 28px 32px; display: flex; flex-direction: column">
+            <sc-if value="{{isS1}}" hint-placeholder-val="{{ true }}">
+              <div style="display: flex; flex-direction: column; gap: 6px; padding-bottom: 20px"><h2 style="margin: 0; font-size: 20px; font-weight: 700">What would you like to create?</h2><span style="font-size: 12px; line-height: 1.5; color: #6B6B73">This decides which details we ask for. You can’t change it after the avatar is created.</span></div>
+              <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+                <button type="button" onClick="{{pick_ai}}" style="{{card_ai}}">
+                  <span style="display: flex; align-items: center; justify-content: space-between"><span style="width: 40px; height: 40px; border-radius: 10px; background: #FCE9EB; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B3182A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span style="{{radio_ai}}"></span></span>
+                  <span style="font-size: 16px; font-weight: 700; color: #141414">AI Avatar</span>
+                  <span style="font-size: 13px; line-height: 1.5; color: #55555C">A digital version of a real person — for public figures, founders, experts and representatives.</span>
+                  <span style="display: flex; flex-direction: column; gap: 6px; padding-top: 10px; border-top: 1px solid #F0F0F2"><span style="display: flex; gap: 8px; font-size: 13px; color: #3A3A40"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1E7A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Personality and questionnaire</span><span style="display: flex; gap: 8px; font-size: 13px; color: #3A3A40"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1E7A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Optional voice clone</span><span style="display: flex; gap: 8px; font-size: 13px; color: #3A3A40"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1E7A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Identity verification (MyDigital ID or Onfido)</span></span>
+                  <span style="font-size: 12px; color: #6B6B73">After creating: answer 15 questions and verify identity from the Overview.</span>
+                </button>
+                <button type="button" onClick="{{pick_ent}}" style="{{card_ent}}">
+                  <span style="display: flex; align-items: center; justify-content: space-between"><span style="width: 40px; height: 40px; border-radius: 10px; background: #FCE9EB; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B3182A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><span style="{{radio_ent}}"></span></span>
+                  <span style="font-size: 16px; font-weight: 700; color: #141414">Enterprise Chatbot</span>
+                  <span style="font-size: 13px; line-height: 1.5; color: #55555C">A branded assistant for your organisation — customer service, sales, onboarding, FAQs or internal support.</span>
+                  <span style="display: flex; flex-direction: column; gap: 6px; padding-top: 10px; border-top: 1px solid #F0F0F2"><span style="display: flex; gap: 8px; font-size: 13px; color: #3A3A40"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1E7A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Business profile and tone of voice</span><span style="display: flex; gap: 8px; font-size: 13px; color: #3A3A40"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1E7A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Answers from your knowledge base</span><span style="display: flex; gap: 8px; font-size: 13px; color: #3A3A40"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1E7A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No questionnaire or identity check</span></span>
+                  <span style="font-size: 12px; color: #6B6B73">After creating: add workflow tools and staff handover in settings.</span>
+                </button>
+              </div>
+            </sc-if>
+            <sc-if value="{{isS2}}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; flex-direction: column; gap: 6px; padding-bottom: 20px"><h2 style="margin: 0; font-size: 20px; font-weight: 700">Profile</h2><span style="font-size: 12px; line-height: 1.5; color: #6B6B73">How your avatar appears on the Marketplace.</span></div>
+              <div style="display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 24px; align-items: start">
+                <div style="display: flex; flex-direction: column; gap: 8px">
+                  <span style="font-size: 13px; font-weight: 600; color: #2A2A2E">Display photo<span style="color: #B3182A"> *</span></span>
+                  <div style="width: 168px; height: 168px; border: 1.5px dashed #D0D0D6; border-radius: 20px; background: #FAFAFA; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B3182A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span style="font-size: 13px; font-weight: 600">Upload photo</span><span style="font-size: 12px; line-height: 1.5; color: #6B6B73">JPG or PNG<br>min 512 × 512</span></div>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+                  <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; color: #2A2A2E">Avatar name<span style="color: #B3182A"> *</span></span><input type="text" placeholder="e.g. ZYI AI Assistant" style="height: 44px; padding: 0 14px; border: 1px solid #D9D9DE; border-radius: 10px; font: 400 14px Inter, sans-serif; color: #141414; background: #fff; box-sizing: border-box; width: 100%"></label>
+                  <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; color: #2A2A2E">Handle</span><span style="display: flex; align-items: center; height: 44px; border: 1px solid #D9D9DE; border-radius: 10px; overflow: hidden"><span style="padding: 0 10px; height: 100%; display: flex; align-items: center; background: #F7F7F8; border-right: 1px solid #E6E6EA; font-size: 13px; color: #6B6B73">avatarlabs.si/</span><input type="text" placeholder="my-avatar" style="flex: 1; min-width: 0; border: 0; padding: 0 10px; font: 400 14px Inter, sans-serif"></span><span style="font-size: 12px; line-height: 1.5; color: #6B6B73">Optional — your public link.</span></label>
+                  <div style="grid-column: 1 / -1"><label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; color: #2A2A2E">Short description<span style="color: #B3182A"> *</span></span><input type="text" placeholder="One line shown on your Marketplace card" style="height: 44px; padding: 0 14px; border: 1px solid #D9D9DE; border-radius: 10px; font: 400 14px Inter, sans-serif; color: #141414; background: #fff; box-sizing: border-box; width: 100%"></label></div>
+                  <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; color: #2A2A2E">Marketplace category<span style="color: #B3182A"> *</span></span><select aria-label="Marketplace category" style="height: 44px; padding: 0 14px; border: 1px solid #D9D9DE; border-radius: 10px; font: 400 14px Inter, sans-serif; color: #141414; background: #fff; box-sizing: border-box; width: 100%; cursor: pointer"><option>Public</option><option>Company</option><option>Social</option><option>Premium</option></select></label>
+                  <sc-if value="{{isAI}}" hint-placeholder-val="{{ true }}"><label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; color: #2A2A2E">Sub-category</span><select aria-label="Sub-category" style="height: 44px; padding: 0 14px; border: 1px solid #D9D9DE; border-radius: 10px; font: 400 14px Inter, sans-serif; color: #141414; background: #fff; box-sizing: border-box; width: 100%; cursor: pointer"><option>None</option><option>Customer Service</option><option>E-Commerce</option><option>Education</option><option>Entertainment &amp; Media</option><option>Finance &amp; Accounting</option><option>Food &amp; Beverage</option><option>Government Services</option><option>HR &amp; Payroll</option><option>Healthcare</option><option>IT &amp; Tech Support</option><option>Insurance</option><option>Legal &amp; Compliance</option><option>Lifestyle &amp; Wellness</option><option>Logistics &amp; Supply Chain</option><option>Political Figures</option><option>Sales &amp; Marketing</option><option>Tax &amp; Audit</option><option>Travel &amp; Hospitality</option><option>Others</option></select></label></sc-if>
+                  <sc-if value="{{isEnt}}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; color: #2A2A2E">Tone of voice<span style="color: #B3182A"> *</span></span><span style="display: flex; padding: 3px; background: #F2F2F4; border-radius: 10px; height: 44px; box-sizing: border-box"><sc-for list="{{tones}}" as="t" hint-placeholder-count="3"><button type="button" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-for></span></label></sc-if>
+                </div>
+              </div>
+              <sc-if value="{{isAI}}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column; gap: 14px; padding: 24px 0; border-top: 1px solid #F0F0F2">
+              <div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 16px; font-weight: 700">Personality</h3><span style="font-size: 12px; line-height: 1.5; color: #6B6B73">Pick the archetype closest to your style, then describe it in your own words.</span></div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                  <sc-for list="{{archs}}" as="a" hint-placeholder-count="12"><button type="button" onClick="{{a.pick}}" style="{{a.style}}">{{a.label}}</button></sc-for>
+                </div>
+                <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; color: #2A2A2E">Personality<span style="color: #B3182A"> *</span></span><textarea placeholder="How your avatar talks, what it cares about, and any traits it should show." style="min-height: 96px; padding: 12px 14px; border: 1px solid #D9D9DE; border-radius: 10px; font: 400 14px Inter, sans-serif; color: #141414; background: #fff; box-sizing: border-box; width: 100%; resize: vertical"></textarea></label>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="font-size: 12px; line-height: 1.5; color: #6B6B73">Try:</span><button type="button" style="max-width: 320px; padding: 6px 10px; border: 1px solid #E6E6EA; border-radius: 8px; background: #fff; font: 400 12px Inter, sans-serif; color: #3A3A40; text-align: left; cursor: pointer">Tech enthusiast and digital nomad who shares AI insights with an upbeat, curious tone.</button><button type="button" style="max-width: 320px; padding: 6px 10px; border: 1px solid #E6E6EA; border-radius: 8px; background: #fff; font: 400 12px Inter, sans-serif; color: #3A3A40; text-align: left; cursor: pointer">Confident and aspirational; encourages self-expression and trend-driven content.</button><button type="button" style="max-width: 320px; padding: 6px 10px; border: 1px solid #E6E6EA; border-radius: 8px; background: #fff; font: 400 12px Inter, sans-serif; color: #3A3A40; text-align: left; cursor: pointer">Warm, relatable and comforting, like a supportive friend.</button></div>
+            </div>
+              </sc-if>
+              <sc-if value="{{isEnt}}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; flex-direction: column; gap: 14px; padding: 24px 0; border-top: 1px solid #F0F0F2">
+              <div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 16px; font-weight: 700">Business</h3><span style="font-size: 12px; line-height: 1.5; color: #6B6B73">What kind of business the chatbot serves.</span></div>
+                <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+                  <sc-for list="{{bizs}}" as="b" hint-placeholder-count="7"><button type="button" onClick="{{b.pick}}" style="{{b.style}}"><span style="font-size: 14px; font-weight: 600; color: #141414">{{b.label}}</span><span style="font-size: 12px; line-height: 1.4; color: #6B6B73">{{b.desc}}</span></button></sc-for>
+                </div>
+                <sc-if value="{{isOther}}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; color: #2A2A2E">Classification<span style="color: #B3182A"> *</span></span><select aria-label="Classification" style="height: 44px; padding: 0 14px; border: 1px solid #D9D9DE; border-radius: 10px; font: 400 14px Inter, sans-serif; color: #141414; background: #fff; box-sizing: border-box; width: 100%; cursor: pointer"><option>Select a classification</option><option>Customer Service</option><option>Education</option><option>Entertainment &amp; Media</option><option>Finance &amp; Accounting</option><option>Government Services</option><option>HR &amp; Payroll</option><option>IT &amp; Tech Support</option><option>Insurance</option><option>Legal &amp; Compliance</option><option>Lifestyle &amp; Wellness</option><option>Logistics &amp; Supply Chain</option><option>Political Figures</option><option>Sales &amp; Marketing</option><option>Tax &amp; Audit</option><option>Others</option></select></label></sc-if>
+                <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; color: #2A2A2E">About your business<span style="color: #B3182A"> *</span></span><textarea placeholder="What you do, opening hours, products or services, and anything staff should review." style="min-height: 96px; padding: 12px 14px; border: 1px solid #D9D9DE; border-radius: 10px; font: 400 14px Inter, sans-serif; color: #141414; background: #fff; box-sizing: border-box; width: 100%; resize: vertical"></textarea><span style="font-size: 12px; line-height: 1.5; color: #6B6B73">Keeps the chatbot on-brand when it answers from your knowledge base.</span></label>
+            </div>
+              </sc-if>
+            </sc-if>
+            <sc-if value="{{isS3}}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; flex-direction: column; gap: 6px; padding-bottom: 20px"><h2 style="margin: 0; font-size: 20px; font-weight: 700">Behaviour</h2><span style="font-size: 12px; line-height: 1.5; color: #6B6B73">Sensible defaults are set — change anything now or later in settings.</span></div>
+            <div style="display: flex; flex-direction: column; gap: 14px; padding: 24px 0; border-top: 1px solid #F0F0F2">
+              <div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 16px; font-weight: 700">Safety &amp; boundaries</h3></div>
+                <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+                  <sc-for list="{{safeties}}" as="s" hint-placeholder-count="2"><button type="button" onClick="{{s.pick}}" style="{{s.style}}"><span style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: #141414">{{s.label}}<span style="{{s.tagStyle}}">Recommended</span></span><span style="font-size: 13px; line-height: 1.5; color: #55555C">{{s.desc}}</span></button></sc-for>
+                </div>
+                <span style="font-size: 12px; line-height: 1.5; color: #6B6B73">Platform protections against harm and credential misuse are always on. Safety stays in draft until you publish it from the avatar’s Safety settings.</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 14px; padding: 24px 0; border-top: 1px solid #F0F0F2">
+              <div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 16px; font-weight: 700">Time zone</h3><span style="font-size: 12px; line-height: 1.5; color: #6B6B73">Used for conversation timestamps and analytics.</span></div>
+                <div style="display: flex; gap: 10px; align-items: flex-end; max-width: 560px">
+                  <div style="flex: 1"><label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; color: #2A2A2E">Display time zone</span><select aria-label="Display time zone" style="height: 44px; padding: 0 14px; border: 1px solid #D9D9DE; border-radius: 10px; font: 400 14px Inter, sans-serif; color: #141414; background: #fff; box-sizing: border-box; width: 100%; cursor: pointer"><option>UTC</option><option>Asia/Kuala_Lumpur</option><option>Asia/Singapore</option><option>Australia/Brisbane</option></select></label></div>
+                  <button type="button" style="height: 42px; padding: 0 16px; border-radius: 10px; border: 1px solid #E2E2E6; background: #fff; color: #141414; font: 600 14px Inter, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; height: 44px">Use device time zone</button>
+                </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 14px; padding: 24px 0; border-top: 1px solid #F0F0F2">
+              <div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 16px; font-weight: 700">Knowledge base <span style='font-weight: 500; color: #6B6B73'>· optional</span></h3><span style="font-size: 12px; line-height: 1.5; color: #6B6B73">Documents your avatar can quote from in chat.</span></div>
+<div style="height: 110px; border: 1.5px dashed #D0D0D6; border-radius: 12px; background: #FAFAFA; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 0 16px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B3182A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span style="font-size: 14px; font-weight: 600">Drop documents or browse</span><span style="font-size: 12px; line-height: 1.5; color: #6B6B73">PDF, Word, TXT, Markdown, CSV or JSON · up to 15 files, 25 MB each</span></div>
+            </div>
+              <sc-if value="{{isAI}}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column; gap: 14px; padding: 24px 0; border-top: 1px solid #F0F0F2">
+              <div style="display: flex; flex-direction: column; gap: 4px"><h3 style="margin: 0; font-size: 16px; font-weight: 700">Voice <span style='font-weight: 500; color: #6B6B73'>· optional</span></h3><span style="font-size: 12px; line-height: 1.5; color: #6B6B73">Upload audio and its transcript together to enable voice cloning.</span></div>
+                <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+                  <div style="height: 150px; border: 1.5px dashed #D0D0D6; border-radius: 12px; background: #FAFAFA; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 0 16px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B3182A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg><span style="font-size: 14px; font-weight: 600">Upload a voice sample</span><span style="font-size: 12px; line-height: 1.5; color: #6B6B73">MP3 or WAV · about 15 seconds of clear speech · max 60 s</span></div>
+                  <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; color: #2A2A2E">Transcript</span><textarea placeholder="Type exactly what you say in the recording." style="min-height: 96px; padding: 12px 14px; border: 1px solid #D9D9DE; border-radius: 10px; font: 400 14px Inter, sans-serif; color: #141414; background: #fff; box-sizing: border-box; width: 100%; resize: vertical; min-height: 124px"></textarea><span style="font-size: 12px; line-height: 1.5; color: #6B6B73">Needed only if you upload audio.</span></label>
+                </div>
+                <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; color: #2A2A2E">Voice call languages</span><select aria-label="Voice call languages" style="height: 44px; padding: 0 14px; border: 1px solid #D9D9DE; border-radius: 10px; font: 400 14px Inter, sans-serif; color: #141414; background: #fff; box-sizing: border-box; width: 100%; cursor: pointer"><option>Auto (any language)</option><option>English</option><option>Bahasa Melayu</option><option>中文</option></select><span style="font-size: 12px; line-height: 1.5; color: #6B6B73">Languages callers can pick when they start a voice call.</span></label>
+            </div>
+              </sc-if>
+            </sc-if>
+            <sc-if value="{{isS4}}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; flex-direction: column; gap: 6px; padding-bottom: 12px"><h2 style="margin: 0; font-size: 20px; font-weight: 700">Review and submit</h2><span style="font-size: 12px; line-height: 1.5; color: #6B6B73">Your avatar is reviewed by Zetrix before it goes live on the Marketplace.</span></div>
+              <div style="display: flex; flex-direction: column">
+                <div style="display: flex; gap: 16px; padding: 14px 0; border-top: 1px solid #F0F0F2"><span style="flex: 0 0 180px; font-size: 13px; font-weight: 600; color: #6B6B73">Type</span><span style="flex: 1; font-size: 14px; color: #141414">{{typeLabel}}</span><button type="button" onClick="{{go1}}" style="border: 0; background: transparent; color: #B3182A; font: 600 13px Inter, sans-serif; cursor: pointer">Edit</button></div>
+                <div style="display: flex; gap: 16px; padding: 14px 0; border-top: 1px solid #F0F0F2"><span style="flex: 0 0 180px; font-size: 13px; font-weight: 600; color: #6B6B73">Profile</span><span style="flex: 1; font-size: 14px; color: #141414">Photo, name, description, category</span><button type="button" onClick="{{go2}}" style="border: 0; background: transparent; color: #B3182A; font: 600 13px Inter, sans-serif; cursor: pointer">Edit</button></div>
+                <div style="display: flex; gap: 16px; padding: 14px 0; border-top: 1px solid #F0F0F2"><span style="flex: 0 0 180px; font-size: 13px; font-weight: 600; color: #6B6B73">{{detailKey}}</span><span style="flex: 1; font-size: 14px; color: #141414">{{detailVal}}</span><button type="button" onClick="{{go2}}" style="border: 0; background: transparent; color: #B3182A; font: 600 13px Inter, sans-serif; cursor: pointer">Edit</button></div>
+                <div style="display: flex; gap: 16px; padding: 14px 0; border-top: 1px solid #F0F0F2"><span style="flex: 0 0 180px; font-size: 13px; font-weight: 600; color: #6B6B73">Safety</span><span style="flex: 1; font-size: 14px; color: #141414">{{safetyLabel}} · draft until published</span><button type="button" onClick="{{go3}}" style="border: 0; background: transparent; color: #B3182A; font: 600 13px Inter, sans-serif; cursor: pointer">Edit</button></div>
+                <div style="display: flex; gap: 16px; padding: 14px 0; border-top: 1px solid #F0F0F2"><span style="flex: 0 0 180px; font-size: 13px; font-weight: 600; color: #6B6B73">Time zone</span><span style="flex: 1; font-size: 14px; color: #141414">UTC</span><button type="button" onClick="{{go3}}" style="border: 0; background: transparent; color: #B3182A; font: 600 13px Inter, sans-serif; cursor: pointer">Edit</button></div>
+                <div style="display: flex; gap: 16px; padding: 14px 0; border-top: 1px solid #F0F0F2"><span style="flex: 0 0 180px; font-size: 13px; font-weight: 600; color: #6B6B73">Knowledge base</span><span style="flex: 1; font-size: 14px; color: #141414">None yet — optional</span><button type="button" onClick="{{go3}}" style="border: 0; background: transparent; color: #B3182A; font: 600 13px Inter, sans-serif; cursor: pointer">Edit</button></div>
+              </div>
+              <sc-if value="{{isAI}}" hint-placeholder-val="{{ true }}">
+                <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 1px solid #F0F0F2">
+                  <h3 style="margin: 0; font-size: 16px; font-weight: 700">Consent &amp; agreements</h3>
+                  <button type="button" role="checkbox" aria-checked="{{c_like}}" onClick="{{t_like}}" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 1px solid #E6E6EA; border-radius: 12px; background: #fff; text-align: left; cursor: pointer; font-family: Inter, sans-serif">
+                    <span style="{{box_like}}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                    <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600; color: #141414">Likeness consent</span><span style="font-size: 13px; color: #55555C">I consent to the use of my likeness for AI-generated content.</span></span>
+                  </button>
+                  <button type="button" role="checkbox" aria-checked="{{c_post}}" onClick="{{t_post}}" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 1px solid #E6E6EA; border-radius: 12px; background: #fff; text-align: left; cursor: pointer; font-family: Inter, sans-serif">
+                    <span style="{{box_post}}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                    <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600; color: #141414">Automated posting</span><span style="font-size: 13px; color: #55555C">I authorise automated posting to connected social accounts when I use Content Studio.</span></span>
+                  </button>
+                  <button type="button" role="checkbox" aria-checked="{{c_terms}}" onClick="{{t_terms}}" style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 1px solid #E6E6EA; border-radius: 12px; background: #fff; text-align: left; cursor: pointer; font-family: Inter, sans-serif">
+                    <span style="{{box_terms}}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                    <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600; color: #141414">Platform terms</span><span style="font-size: 13px; color: #55555C">I agree to the Avatar <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.</span></span>
+                  </button>
+                  <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; color: #2A2A2E">Digital signature<span style="color: #B3182A"> *</span></span><input type="text" placeholder="Type your full name" style="height: 44px; padding: 0 14px; border: 1px solid #D9D9DE; border-radius: 10px; font: 400 14px Inter, sans-serif; color: #141414; background: #fff; box-sizing: border-box; width: 100%; max-width: 420px"></label>
+                </div>
+              </sc-if>
+              <div style="display: flex; gap: 12px; align-items: flex-start; margin-top: 20px; padding: 14px 16px; border-radius: 12px; background: #F7F7F8">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#55555C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01"/><path d="M11 12h1v5h1"/></svg>
+                <span style="font-size: 13px; line-height: 1.55; color: #3A3A40">{{afterNote}}</span>
+              </div>
+            </sc-if>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px; padding: 16px 32px; border-top: 1px solid #F0F0F2; background: #FCFCFD; border-radius: 0 0 16px 16px">
+              <span style="font-size: 13px; color: #6B6B73">Step {{step}} of 4 · saved as a draft</span>
+              <span style="flex: 1"></span>
+              <sc-if value="{{canBack}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{back}}" style="height: 42px; padding: 0 16px; border-radius: 10px; border: 1px solid #E2E2E6; background: #fff; color: #141414; font: 600 14px Inter, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-decoration: none">Back</button></sc-if>
+              <sc-if value="{{notLast}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{next}}" style="height: 42px; padding: 0 18px; border-radius: 10px; border: 0; background: #B3182A; color: #fff; font: 600 14px Inter, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-decoration: none">Continue</button></sc-if>
+              <sc-if value="{{isS4}}" hint-placeholder-val="{{ false }}"><a href="avatar-overview.html" style="height: 42px; padding: 0 18px; border-radius: 10px; border: 0; background: #B3182A; color: #fff; font: 600 14px Inter, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-decoration: none">Submit for approval</a></sc-if>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+  </template>
+
+  <script src="assets/js/dc-lite.js"></script>
+  <script src="assets/js/pages/create-avatar.js"></script>
+</body>
+</html>

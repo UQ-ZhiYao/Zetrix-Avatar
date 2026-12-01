@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zetrix Avatar — Create workspace</title>
+  <link rel="icon" type="image/png" href="assets/img/avatar-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <style>
+    body{margin:0;background:#FAFAFA}
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <template id="view">
+<div style="min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #141414; background: #FAFAFA">
+  <header style="height: 56px; background: #fff; border-bottom: 1px solid #ECECEF; display: flex; align-items: center; gap: 6px; padding: 0 16px; box-sizing: border-box; position: relative; z-index: 40">
+    <a href="workspace.html" aria-label="Zetrix Avatar home" style="display: flex; align-items: center; gap: 8px; padding: 0 6px; color: #141414">
+      <img src="assets/img/avatar-mark.png" alt="" style="width: 28px; height: 28px">
+      <span style="font-weight: 800; font-size: 16px; letter-spacing: -0.01em; white-space: nowrap">Zetrix <span style="color: #B3182A">Avatar</span></span>
+    </a>
+    <span aria-hidden="true" style="color: #D0D0D6; font-size: 20px; font-weight: 300">/</span>
+    <div class="zr-dd">
+      <button type="button" aria-haspopup="menu" aria-label="Switch workspace" style="height: 36px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; display: flex; align-items: center; gap: 8px; cursor: pointer; font-family: Inter, sans-serif; color: #141414">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#55555C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M10 21v-4h4v4"/></svg><span style="font-size: 14px; font-weight: 600">Zhi Yao Ng</span><span style="font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #55555C; background: #F2F2F4; border: 1px solid #E2E2E6; padding: 2px 7px; border-radius: 6px">FREE</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A8A92" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l4-4 4 4"/><path d="M8 15l4 4 4-4"/></svg>
+      </button>
+        <div class="zr-menu" role="menu" aria-label="Workspaces">
+          <span style="display: block; padding: 8px 10px 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6B73">Workspaces</span>
+          <a href="workspace.html" class="zr-mi" role="menuitem"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#55555C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M10 21v-4h4v4"/></svg><span style="flex: 1">Zhi Yao Ng <span style="color: #6B6B73">· Personal</span></span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B3182A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a>
+          <span aria-hidden="true" style="display: block; height: 1px; background: #F0F0F2; margin: 6px 4px"></span>
+          <a href="new-workspace.html" class="zr-mi" role="menuitem" style="color: #B3182A; font-weight: 600"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B3182A" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>New workspace</a>
+          <a href="workspace-settings.html" class="zr-mi" role="menuitem">Workspace settings</a>
+        </div>
+    </div>
+    
+    <div style="flex: 1"></div>
+    <div style="height: 36px; width: 220px; margin-left: 16px; padding: 0 10px; border: 1px solid #E6E6EA; border-radius: 10px; display: flex; align-items: center; gap: 8px; box-sizing: border-box; color: #6B6B73; font-size: 13px">
+      <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B6B73" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span style="flex: 1">Search…</span><span style="font-size: 11px; color: #8A8A92">Ctrl K</span>
+    </div>
+    <button type="button" aria-label="Help" style="width: 36px; height: 36px; border-radius: 50%; border: 1px solid #E6E6EA; background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3A3A40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.7-2.5 2-2.5 3.5"/><path d="M12 17h.01"/></svg></button>
+    <button type="button" aria-label="Account menu" style="width: 36px; height: 36px; margin-left: 4px; border-radius: 50%; border: 0; background: #B3182A; color: #fff; font: 700 12px Inter, sans-serif; cursor: pointer">ZY</button>
+  </header>
+  <div style="display: flex; min-height: calc(100vh - 56px)">
+    <div class="zr-slot">
+    <nav aria-label="Workspace" class="zr-nav" style="background: #fff; border-right: 1px solid #ECECEF; padding: 12px 0; display: flex; flex-direction: column; gap: 4px; box-sizing: border-box">
+      <a href="workspace.html" class="zr-item" title="Avatars" aria-current="page" style="display: flex; align-items: center; gap: 14px; width: calc(100% - 20px); height: 40px; margin: 0 10px; padding: 0 12px; box-sizing: border-box; border: 0; border-radius: 10px; cursor: pointer; text-decoration: none; font: 500 14px Inter, sans-serif; flex: none; color: #B3182A; background: #FCE9EB; font-weight: 600"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4"/><circle cx="9.5" cy="13.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/></svg><span class="zr-label">Avatars</span></a>
+      <a href="marketplace.html" class="zr-item" title="Marketplace" style="display: flex; align-items: center; gap: 14px; width: calc(100% - 20px); height: 40px; margin: 0 10px; padding: 0 12px; box-sizing: border-box; border: 0; border-radius: 10px; cursor: pointer; text-decoration: none; font: 500 14px Inter, sans-serif; flex: none; color: #3A3A40; background: transparent; font-weight: 500"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12h-13z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="zr-label">Marketplace</span></a>
+      <a href="workspace-settings.html" class="zr-item" title="Subscription" style="display: flex; align-items: center; gap: 14px; width: calc(100% - 20px); height: 40px; margin: 0 10px; padding: 0 12px; box-sizing: border-box; border: 0; border-radius: 10px; cursor: pointer; text-decoration: none; font: 500 14px Inter, sans-serif; flex: none; color: #3A3A40; background: transparent; font-weight: 500"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 10h16"/><path d="M8 15h3"/></svg><span class="zr-label">Subscription</span></a>
+      <span aria-hidden="true" style="width: calc(100% - 20px); margin: 6px 10px; height: 1px; background: #ECECEF; flex: none"></span>
+      <a href="workspace-settings.html" class="zr-item" title="Members" style="display: flex; align-items: center; gap: 14px; width: calc(100% - 20px); height: 40px; margin: 0 10px; padding: 0 12px; box-sizing: border-box; border: 0; border-radius: 10px; cursor: pointer; text-decoration: none; font: 500 14px Inter, sans-serif; flex: none; color: #3A3A40; background: transparent; font-weight: 500"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 3.5 6"/></svg><span class="zr-label">Members</span></a>
+      <a href="workspace-settings.html" class="zr-item" title="Billing &amp; usage" style="display: flex; align-items: center; gap: 14px; width: calc(100% - 20px); height: 40px; margin: 0 10px; padding: 0 12px; box-sizing: border-box; border: 0; border-radius: 10px; cursor: pointer; text-decoration: none; font: 500 14px Inter, sans-serif; flex: none; color: #3A3A40; background: transparent; font-weight: 500"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg><span class="zr-label">Billing &amp; usage</span></a>
+      <a href="workspace-settings.html" class="zr-item" title="Workspace settings" style="display: flex; align-items: center; gap: 14px; width: calc(100% - 20px); height: 40px; margin: 0 10px; padding: 0 12px; box-sizing: border-box; border: 0; border-radius: 10px; cursor: pointer; text-decoration: none; font: 500 14px Inter, sans-serif; flex: none; color: #3A3A40; background: transparent; font-weight: 500"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M4.9 4.9l2.1 2.1"/><path d="M17 17l2.1 2.1"/><path d="M2 12h3"/><path d="M19 12h3"/><path d="M4.9 19.1L7 17"/><path d="M17 7l2.1-2.1"/></svg><span class="zr-label">Workspace settings</span></a>
+    </nav>
+    </div>
+    <main style="flex: 1; min-width: 0; padding: 48px 40px 64px; box-sizing: border-box">
+      <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+        <h1 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 28px; letter-spacing: -0.02em">Avatars</h1>
+        <div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+          <div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+            <div style="display: flex; gap: 10px; align-items: center">
+              <div style="flex: 1; height: 38px; padding: 0 12px; border: 1px solid #E2E2E6; border-radius: 10px; background: #fff; display: flex; align-items: center; gap: 8px; box-sizing: border-box; font-size: 14px; color: #8A8A92"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6B73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search for an avatar</div>
+              <button type="button" style="height: 38px; padding: 0 14px; border: 1px solid #E2E2E6; border-radius: 10px; background: #fff; font: 500 14px Inter, sans-serif; color: #3A3A40; cursor: pointer; border-style: dashed">Status</button>
+              <button type="button" style="height: 38px; padding: 0 14px; border: 1px solid #E2E2E6; border-radius: 10px; background: #fff; font: 500 14px Inter, sans-serif; color: #3A3A40; cursor: pointer">Sorted by name</button>
+              <a href="create-avatar.html" style="height: 38px; padding: 0 14px; border-radius: 10px; background: #B3182A; color: #fff; display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; white-space: nowrap"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>New avatar</a>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+          <a href="avatar-overview.html" style="padding: 20px; border: 1px solid #E6E6EA; border-radius: 14px; background: #fff; display: flex; flex-direction: column; gap: 14px; color: #141414; box-sizing: border-box; min-height: 150px">
+            <span style="display: flex; align-items: center; gap: 12px">
+              <span style="width: 36px; height: 36px; border-radius: 10px; background: #141414; color: #fff; font: 800 12px Montserrat, sans-serif; display: flex; align-items: center; justify-content: center; flex: none">ZY</span>
+              <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 15px; font-weight: 700">ZYI AI Assistant</span><span style="font-size: 13px; color: #6B6B73">avatarlabs.si/zy-invest</span></span>
+            </span>
+            <span style="flex: 1"></span>
+            <span style="display: flex; flex-wrap: wrap; gap: 6px"><span style="font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #1E7A4C; background: #E7F5EE; border: 1px solid #BFE3CF; padding: 2px 7px; border-radius: 6px">APPROVED</span><span style="font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #55555C; background: #F2F2F4; border: 1px solid #E2E2E6; padding: 2px 7px; border-radius: 6px">PUBLIC · APPROVAL</span></span>
+          </a>
+            </div>
+          </div>
+          <aside style="flex: 0 0 320px; display: flex; flex-direction: column">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 12px">
+              <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700">Free plan</span><span style="font-size: 13px; color: #6B6B73">Workspace overview</span></span>
+              <a href="workspace-settings.html" style="height: 34px; padding: 0 12px; border: 1px solid #E2E2E6; border-radius: 10px; background: #fff; display: flex; align-items: center; font-size: 13px; font-weight: 600; color: #141414">View paid plans</a>
+            </div>
+          <div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #F0F0F2">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#E2E2E6" stroke-width="2.5"/></svg>
+            <span style="flex: 1; font-size: 14px; color: #2A2A2E">Avatars</span>
+            <span style="font-size: 14px"><strong>1</strong><span style="color: #8A8A92"></span></span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #F0F0F2">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#E2E2E6" stroke-width="2.5"/></svg>
+            <span style="flex: 1; font-size: 14px; color: #2A2A2E">Members</span>
+            <span style="font-size: 14px"><strong>1</strong><span style="color: #8A8A92"></span></span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #F0F0F2">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#E2E2E6" stroke-width="2.5"/></svg>
+            <span style="flex: 1; font-size: 14px; color: #2A2A2E">Subscriptions</span>
+            <span style="font-size: 14px"><strong>5</strong><span style="color: #8A8A92"> free</span></span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #F0F0F2">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#E2E2E6" stroke-width="2.5"/></svg>
+            <span style="flex: 1; font-size: 14px; color: #2A2A2E">Payments</span>
+            <span style="font-size: 14px"><strong>0</strong><span style="color: #8A8A92"></span></span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #F0F0F2">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#E2E2E6" stroke-width="2.5"/></svg>
+            <span style="flex: 1; font-size: 14px; color: #2A2A2E">Team AI budget</span>
+            <span style="font-size: 14px"><strong>—</strong><span style="color: #8A8A92"> paid plans</span></span>
+          </div>
+          </aside>
+        </div>
+        <div style="position: fixed; inset: 0; z-index: 60; background: rgba(20,20,20,0.35); display: flex; align-items: center; justify-content: center; padding: 24px">
+          <div role="dialog" aria-modal="true" aria-labelledby="nw-title" style="width: 100%; max-width: 460px; background: #fff; border: 1px solid #ECECEF; border-radius: 16px; box-shadow: 0 24px 64px rgba(20,20,20,0.2); padding: 28px; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box">
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <span style="width: 44px; height: 44px; border-radius: 12px; background: #FCE9EB; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B3182A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M10 21v-4h4v4"/></svg></span>
+              <h2 id="nw-title" style="margin: 8px 0 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 22px">Create a workspace</h2>
+              <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #55555C">A workspace holds its own avatars, members, plan and subscriptions. You’ll be the owner and switch into it.</p>
+            </div>
+            <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; color: #2A2A2E">Workspace name<span style="color: #B3182A"> *</span></span><input type="text" placeholder="e.g. ZY-Invest" style="height: 44px; padding: 0 14px; border: 1px solid #D9D9DE; border-radius: 10px; font: 400 14px Inter, sans-serif; color: #141414; background: #fff; box-sizing: border-box; width: 100%"><span style="font-size: 12px; line-height: 1.5; color: #6B6B73">You can rename it, invite members and pick a plan later in Workspace settings.</span></label>
+            <div style="display: flex; justify-content: flex-end; gap: 10px">
+              <a href="workspace.html" style="height: 42px; padding: 0 16px; border-radius: 10px; border: 1px solid #E2E2E6; background: #fff; color: #141414; font: 600 14px Inter, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-decoration: none">Cancel</a>
+              <a href="workspace.html" style="height: 42px; padding: 0 18px; border-radius: 10px; border: 0; background: #B3182A; color: #fff; font: 600 14px Inter, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-decoration: none">Create workspace</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+  </template>
+
+  <script src="assets/js/dc-lite.js"></script>
+  <script src="assets/js/pages/new-workspace.js"></script>
+</body>
+</html>
