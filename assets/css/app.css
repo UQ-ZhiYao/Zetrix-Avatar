@@ -1,0 +1,27 @@
+/* Shared styles for the Zetrix Avatar UI prototype */
+body { margin: 0; }
+a { color: #B3182A; text-decoration: none; }
+a:hover { color: #8C1020; }
+button:focus-visible, a:focus-visible { outline: 2px solid #B3182A; outline-offset: 2px; }
+input:focus, textarea:focus { outline: none; border-color: #B3182A !important; }
+
+/* Collapsible left menu: icons only, expands on hover or keyboard focus */
+.zr-slot { position: relative; flex: 0 0 64px; }
+.zr-nav { position: absolute; top: 0; left: 0; bottom: 0; width: 64px; overflow: hidden; z-index: 30;
+  transition: width .18s ease, box-shadow .18s ease; }
+.zr-nav:hover, .zr-nav:focus-within { width: 240px; box-shadow: 12px 0 32px rgba(20, 20, 20, .08); }
+.zr-item svg { flex: none; }
+.zr-label { opacity: 0; white-space: nowrap; transition: opacity .12s ease; }
+.zr-nav:hover .zr-label, .zr-nav:focus-within .zr-label { opacity: 1; }
+.zr-item:not([aria-current="page"]):hover { background: #F2F2F4 !important; }
+
+/* Sign-in page: on small screens hide the brand panel and show a compact logo */
+.mobile-logo { display: none; }
+@media (max-width: 760px) {
+  .brand-panel { display: none !important; }
+  .mobile-logo { display: flex; align-items: center; justify-content: center; gap: 10px; padding-top: 8px; }
+  .signin-main { padding: 24px 20px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zr-nav, .zr-label { transition: none; }
+}
