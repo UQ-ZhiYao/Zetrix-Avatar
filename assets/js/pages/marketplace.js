@@ -1,4 +1,4 @@
-/* ZYI AI Assistant — Marketplace — page logic. Rendered by assets/js/dc-lite.js. */
+/* Zetrix Avatar — Marketplace — page logic. Rendered by assets/js/dc-lite.js. */
 class Component extends DCLogic {
   constructor(p) { super(p); this.state = { tab: 'f' }; }
   renderVals() {

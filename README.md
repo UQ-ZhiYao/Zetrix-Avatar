@@ -4,9 +4,11 @@ A clickable, front-end-only prototype of a redesigned [Zetrix Avatar](https://av
 
 The layout follows a Supabase-style structure:
 
-- **Breadcrumb top bar** — `logo / Workspace [plan] ⇅ / Avatar [status] ⇅`, with search, help and the account menu on the right.
+- **Breadcrumb top bar** — `Zetrix Avatar / Workspace [plan] ⇅ / Avatar [status] ⇅`, with search, help and the account menu on the right. The switchers open a menu to change workspace or avatar, or to create a new one.
 - **Two levels** — a *workspace* (like a Supabase organisation) holds *avatars* (like Supabase projects).
 - **Collapsible left menu** — shows icons only and expands to show labels on hover or keyboard focus.
+- **Workspace level** — Avatars, Marketplace, Subscription, Members, Billing & usage, Workspace settings.
+- **Avatar level** — Overview, Test chat, Network, Conversations, and the avatar's settings sections.
 
 > This is a design prototype. It has no backend, and all data is static sample data.
 
@@ -16,15 +18,15 @@ The layout follows a Supabase-style structure:
 | --- | --- |
 | `index.html` | Sign in (email / phone, Google, passkey). Responsive: compact layout on phones. |
 | `workspace.html` | Workspace › Avatars, with the plan overview panel |
-| `workspace-settings.html` | Workspace › Members, Marketplace subscriptions, Billing & usage, Workspace settings |
+| `marketplace.html` | Workspace › Marketplace (featured and curated agents; choose which avatar you chat as) |
+| `workspace-settings.html` | Workspace › Subscription, Members, Billing & usage, Workspace settings |
 | `avatar-overview.html` | Avatar › Overview (status tiles, Marketplace card preview, counts) |
 | `avatar-test-chat.html` | Avatar › Test chat (chat with your own avatar privately) |
-| `avatar-marketplace.html` | Avatar › Marketplace (featured and curated agents) |
 | `avatar-network.html` | Avatar › Network (Following / Followers with chat) and Follow requests |
 | `avatar-conversations.html` | Avatar › Conversations (WhatsApp contacts, export) |
 | `avatar-settings.html` | Avatar › Profile, Privacy, Personality, Safety, Knowledge base, Daily updates, Voice, WhatsApp, Analytics, Avatar settings |
 
-Start at `index.html`. Signing in goes to `workspace.html`. Click the avatar card, then use the left menu and the breadcrumb to move around.
+Start at `index.html`. Signing in goes to `workspace.html`. Use the left menu for workspace pages; click the avatar card to open its pages.
 
 ## Run locally
 
@@ -42,10 +44,12 @@ Opening the HTML files directly with `file://` also works in most browsers, but 
 
 ## Publish on GitHub Pages
 
-1. Push this folder to a GitHub repository. `index.html` must be at the root of the repository or of the `/docs` folder.
-2. In the repository, go to **Settings › Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, pick `main` and `/ (root)`, and save.
-4. The site is published at `https://<user>.github.io/<repo>/` after a minute or two.
+The workflow in `.github/workflows/main.yml` publishes the site whenever `main` changes.
+
+1. In the repository, go to **Settings › Pages**.
+2. Under **Build and deployment › Source**, choose **GitHub Actions**.
+3. Push to `main` (or run the workflow from the **Actions** tab).
+4. The site is published at `https://uq-zhiyao.github.io/Zetrix-Avatar/`.
 
 A `.nojekyll` file is included so GitHub Pages serves every file as-is.
 
@@ -55,10 +59,12 @@ A `.nojekyll` file is included so GitHub Pages serves every file as-is.
 .
 ├── index.html                  # sign in
 ├── workspace*.html             # workspace-level pages
+├── marketplace.html            # workspace › marketplace
 ├── avatar-*.html               # avatar-level pages
 └── assets/
     ├── css/app.css             # shared styles (links, focus, collapsible menu, responsive sign-in)
-    ├── img/avatar-logo.png
+    ├── img/avatar-logo.png       # full logo (sign-in, marketplace)
+    ├── img/avatar-mark.png       # mascot icon (top bar, favicon)
     └── js/
         ├── dc-lite.js          # tiny template runtime (see below)
         └── pages/*.js          # one Component class per page
