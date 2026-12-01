@@ -18,15 +18,32 @@ The layout follows a Supabase-style structure:
 | --- | --- |
 | `index.html` | Sign in (email / phone, Google, passkey). Responsive: compact layout on phones. |
 | `workspace.html` | Workspace › Avatars, with the plan overview panel |
+| `new-workspace.html` | Workspace › Create workspace (dialog) |
+| `create-avatar.html` | Create avatar — 4 steps (Type, Profile, Behaviour, Review) for an AI Avatar or an Enterprise Chatbot |
 | `marketplace.html` | Workspace › Marketplace (featured and curated agents; choose which avatar you chat as) |
 | `workspace-settings.html` | Workspace › Subscription, Members, Billing & usage, Workspace settings |
-| `avatar-overview.html` | Avatar › Overview (status tiles, Marketplace card preview, counts) |
+| `avatar-overview.html` | Avatar › Overview (status tiles, setup checklist, Marketplace card preview, counts) |
 | `avatar-test-chat.html` | Avatar › Test chat (chat with your own avatar privately) |
 | `avatar-network.html` | Avatar › Network (Following / Followers with chat) and Follow requests |
 | `avatar-conversations.html` | Avatar › Conversations (WhatsApp contacts, export) |
 | `avatar-settings.html` | Avatar › Profile, Privacy, Personality, Safety, Knowledge base, Daily updates, Voice, WhatsApp, Analytics, Avatar settings |
 
 Start at `index.html`. Signing in goes to `workspace.html`. Use the left menu for workspace pages; click the avatar card to open its pages.
+
+## Create flows
+
+The current app creates an avatar in a 12-step wizard (AI Avatar) or an 8-step wizard (Enterprise Chatbot). This prototype keeps every field and regroups them:
+
+| Step | AI Avatar | Enterprise Chatbot |
+| --- | --- | --- |
+| 1 · Type | AI Avatar | Enterprise Chatbot |
+| 2 · Profile | Photo, name, handle, description, category, sub-category, archetype, personality | Photo, name, handle, description, category, tone of voice, business type (+ classification), about your business |
+| 3 · Behaviour | Safety, time zone, knowledge base, voice sample | Safety, time zone, knowledge base |
+| 4 · Review | Summary, consents and digital signature, submit for approval | Summary, submit for approval |
+
+The 15-question personality questionnaire and identity verification (eKYC) move out of the wizard into a **Finish setting up** checklist on the avatar's Overview, alongside voice, knowledge and WhatsApp.
+
+Creating a workspace asks only for a name; the creator becomes the owner and switches into it.
 
 ## Run locally
 
