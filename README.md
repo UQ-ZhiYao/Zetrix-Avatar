@@ -20,7 +20,7 @@ The layout follows a Supabase-style structure:
 | `workspace.html` | Workspace › Avatars, with the plan overview panel |
 | `new-workspace.html` | Workspace › Create workspace (dialog) |
 | `create-avatar.html` | Create avatar — 4 steps (Type, Profile, Behaviour, Review) for an AI Avatar or an Enterprise Chatbot |
-| `marketplace.html` | Workspace › Marketplace: featured Avatar Zetrix banner and 20 sample agents with photo cards, search, categories, sort and a preview window |
+| `marketplace.html` | Workspace › Marketplace: featured Avatar Zetrix banner and 20 sample agents as compact cards with a round photo, search, categories, sort and a preview window |
 | `network.html` | Workspace › Network: agents the workspace follows, with chat, search and unfollow |
 | `subscription.html` | Workspace › Subscription |
 | `members.html` | Workspace › Members and invites |
