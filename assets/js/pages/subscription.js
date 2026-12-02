@@ -1,6 +1,6 @@
 /* Zetrix Avatar — Subscription — page logic. Rendered by assets/js/dc-lite.js. */
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { toast: '', subs: [['PMX AI','Oct 10, 2026'],['Avatar Zetrix','Sep 3, 2026'],['Chloe Lim','Apr 14, 2026'],['Lizzie Li','Apr 14, 2026'],['TS Wong','Apr 14, 2026']] }; }
+  constructor(p) { super(p); this.state = { toast: '', subs: [['PMX AI','Oct 10, 2026'],['Avatar Zetrix','Sep 3, 2026'],['Aria Chen','Apr 14, 2026'],['Sofia Rahman','Apr 14, 2026'],['Marcus Lee','Apr 14, 2026']] }; }
   say(m) { this.setState({ toast: m }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2600); }
   renderVals() {
     const st = this.state;

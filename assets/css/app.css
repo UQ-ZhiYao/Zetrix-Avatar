@@ -6,7 +6,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid #B3182A; outline-offs
 input:focus, textarea:focus { outline: none; border-color: #B3182A !important; }
 
 /* Collapsible left menu: icons only, expands on hover or keyboard focus */
-.zr-slot { position: relative; flex: 0 0 64px; }
+/* Top bar (sticky header) and left menu stay in place while the page scrolls */
+.zr-slot { position: sticky; top: 56px; align-self: flex-start; height: calc(100vh - 56px); flex: 0 0 64px; z-index: 30; }
 .zr-nav { position: absolute; top: 0; left: 0; bottom: 0; width: 64px; overflow: hidden; z-index: 30;
   transition: width .18s ease, box-shadow .18s ease; }
 .zr-nav:hover, .zr-nav:focus-within { width: 240px; box-shadow: 12px 0 32px rgba(20, 20, 20, .08); }

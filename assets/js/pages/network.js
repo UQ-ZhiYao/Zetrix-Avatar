@@ -8,9 +8,9 @@ class Component extends DCLogic {
       following: [
         { id: 'az', name: 'Avatar Zetrix', publisher: 'Avatar Zetrix', desc: 'Official Avatar by Zetrix', c: av('#FFF1E6', '#C2410C') },
         { id: 'pmx', name: 'PMX AI', publisher: 'Anwar Ibrahim', desc: 'Prime Minister of Malaysia', c: av('#FCE9EB', '#B3182A') },
-        { id: 'ts', name: 'TS Wong', publisher: 'TS Wong', desc: 'CEO Zetrix AI', c: av('#EEF2FF', '#3B4BC8') },
-        { id: 'cl', name: 'Chloe Lim', publisher: 'Chloe Lim', desc: 'Miss Universe Malaysia 2025', c: av('#FDF2F8', '#BE185D') },
-        { id: 'll', name: 'Lizzie Li', publisher: 'Lizzie Li', desc: 'Miss Universe Hong Kong 2025', c: av('#FDF2F8', '#BE185D') }
+        { id: 'ts', name: 'Marcus Lee', publisher: 'Marcus Lee', desc: 'Wealth planner', c: av('#EEF2FF', '#3B4BC8') },
+        { id: 'cl', name: 'Aria Chen', publisher: 'Aria Chen', desc: 'UX researcher', c: av('#FDF2F8', '#BE185D') },
+        { id: 'll', name: 'Sofia Rahman', publisher: 'Sofia Rahman', desc: 'Maths tutor', c: av('#FDF2F8', '#BE185D') }
       ],
       followers: [],
       requests: [
