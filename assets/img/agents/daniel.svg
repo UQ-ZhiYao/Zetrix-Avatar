@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+<defs>
+<linearGradient id="p14bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6ECEF"/><stop offset="1" stop-color="#BFCBD2"/></linearGradient>
+<radialGradient id="p14sk" cx="0.38" cy="0.32" r="0.8"><stop offset="0" stop-color="#EBC3A3"/><stop offset="0.7" stop-color="#EBC3A3"/><stop offset="1" stop-color="#D29C78"/></radialGradient>
+<linearGradient id="p14cl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B2B30"/><stop offset="1" stop-color="#2B2B30" stop-opacity="0.85"/></linearGradient>
+<radialGradient id="p14vg" cx="0.5" cy="0.45" r="0.75"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.18"/></radialGradient>
+<radialGradient id="p14lt" cx="0.3" cy="0.2" r="0.6"><stop offset="0" stop-color="#fff" stop-opacity="0.35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<filter id="p14bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="p14sf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0.6"/></filter>
+<filter id="p14sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<rect width="400" height="300" fill="url(#p14bg)"/>
+<g filter="url(#p14bl)" opacity="0.75">
+<circle cx="295" cy="159" r="78" fill="#BFCBD2" opacity="0.43"/>
+<circle cx="355" cy="-2" r="72" fill="#ffffff" opacity="0.64"/>
+<circle cx="183" cy="80" r="79" fill="#ffffff" opacity="0.74"/>
+<circle cx="141" cy="71" r="81" fill="#E6ECEF" opacity="0.62"/>
+<circle cx="244" cy="18" r="40" fill="#E6ECEF" opacity="0.63"/>
+<circle cx="42" cy="132" r="51" fill="#ffffff" opacity="0.40"/>
+</g>
+<g transform="translate(195 300) scale(1.18) translate(-195 -300)"><g filter="url(#p14sf)">
+<ellipse cx="195" cy="239" rx="120" ry="18" fill="#000" opacity="0.12" filter="url(#p14sh)"/>
+<path d="M45 300 Q55 227 135 213 L255 213 Q335 227 345 300 Z" fill="url(#p14cl)"/>
+<path d="M178 171 L176 221 Q195 241 214 221 L212 171 Z" fill="#D29C78"/>
+<path d="M178 179 Q195 195 212 179" fill="#000" opacity="0.10"/>
+<path d="M169 215 L195 267 L221 215 Z" fill="#FFFFFF"/>
+<path d="M135 213 L169 215 L191 289 L155 255 Z" fill="#000" opacity="0.18"/>
+<path d="M255 213 L221 215 L199 289 L235 255 Z" fill="#000" opacity="0.18"/>
+<ellipse cx="150" cy="134" rx="8" ry="13" fill="#D29C78"/>
+<ellipse cx="240" cy="134" rx="8" ry="13" fill="#D29C78"/>
+<ellipse cx="195" cy="128" rx="47" ry="57" fill="url(#p14sk)"/>
+<path d="M152 146 Q195 199 238 146" fill="none" stroke="#D29C78" stroke-width="6" opacity="0.35"/>
+<ellipse cx="178" cy="132" rx="6.5" ry="4" fill="#fff" opacity="0.9"/>
+<circle cx="178" cy="132" r="3.4" fill="#2A1E18"/>
+<circle cx="179.2" cy="130.8" r="1" fill="#fff" opacity="0.8"/>
+<path d="M169 121 Q178 116 187 121" fill="none" stroke="#2E2420" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="212" cy="132" rx="6.5" ry="4" fill="#fff" opacity="0.9"/>
+<circle cx="212" cy="132" r="3.4" fill="#2A1E18"/>
+<circle cx="213.2" cy="130.8" r="1" fill="#fff" opacity="0.8"/>
+<path d="M203 122 Q212 116 221 121" fill="none" stroke="#2E2420" stroke-width="3" stroke-linecap="round"/>
+<path d="M193 138 Q189 152 194 154 Q199 155 201 152" fill="none" stroke="#D29C78" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M183 165 Q195 170.4 207 165" fill="none" stroke="#D29C78" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="169" cy="152" rx="9" ry="5" fill="#E58C7A" opacity="0.18"/>
+<ellipse cx="221" cy="152" rx="9" ry="5" fill="#E58C7A" opacity="0.18"/>
+<path d="M146 126 Q144 57 195 59 Q248 59 244 124 Q236 89 205 87 Q175 93 154 116 Z" fill="#2E2420"/>
+<g fill="none" stroke="#5A3E2B" stroke-width="2.4"><rect x="164" y="122" width="25" height="19" rx="7"/><rect x="201" y="122" width="25" height="19" rx="7"/><path d="M189 130 Q195 126 201 130"/></g>
+</g></g>
+<rect width="400" height="300" fill="url(#p14lt)"/>
+<rect width="400" height="300" fill="url(#p14vg)"/>
+</svg>

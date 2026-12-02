@@ -1,62 +1,52 @@
 /* Zetrix Avatar — Marketplace — page logic. Rendered by assets/js/dc-lite.js. */
 class Component extends DCLogic {
-  constructor(p) { super(p); this.state = { tab: 'f' }; }
+  constructor(p) {
+    super(p);
+    this.A = [{"id": "zetrix", "name": "Avatar Zetrix", "cat": "Company", "tag": "Official Zetrix assistant — onboarding, plans and how avatars work.", "fol": "12.4k", "n": 12400.0, "rating": 4.9, "ver": true, "img": "", "ask": ["What can you help me with?", "Where is my nearest outlet?", "How do I get started?"]}, {"id": "pmx", "name": "PMX AI", "cat": "Public figure", "tag": "Official avatar of the Prime Minister of Malaysia.", "fol": "18.9k", "n": 18900.0, "rating": 4.7, "ver": true, "img": "assets/img/agents/pmx.svg", "ask": ["What are the latest announcements?", "Summarise this week’s policy updates.", "How do I give feedback?"]}, {"id": "marcus", "name": "Marcus Lee", "cat": "Professional", "tag": "Wealth planner. Asks the right questions before you invest.", "fol": "2.8k", "n": 2800.0, "rating": 4.8, "ver": true, "img": "assets/img/agents/marcus.svg", "ask": ["Can you review my plan?", "What should I ask before I start?", "Give me a checklist."]}, {"id": "aria", "name": "Aria Chen", "cat": "Professional", "tag": "UX researcher sharing interview scripts and usability tips.", "fol": "1.9k", "n": 1900.0, "rating": 4.8, "ver": true, "img": "assets/img/agents/aria.svg", "ask": ["Can you review my plan?", "What should I ask before I start?", "Give me a checklist."]}, {"id": "sofia", "name": "Sofia Rahman", "cat": "Education", "tag": "Maths tutor for SPM and A-Level — step-by-step worked answers.", "fol": "4.6k", "n": 4600.0, "rating": 4.9, "ver": true, "img": "assets/img/agents/sofia.svg", "ask": ["Explain this step by step.", "Give me three practice questions.", "Where do students usually go wrong?"]}, {"id": "daniel", "name": "Daniel Tan", "cat": "Professional", "tag": "Startup lawyer: term sheets, SAFEs and shareholder agreements.", "fol": "980", "n": 980.0, "rating": 4.6, "ver": false, "img": "assets/img/agents/daniel.svg", "ask": ["Can you review my plan?", "What should I ask before I start?", "Give me a checklist."]}, {"id": "priya", "name": "Priya Nair", "cat": "Lifestyle", "tag": "Plant-forward recipes and weekly meal plans on a budget.", "fol": "6.2k", "n": 6200.0, "rating": 4.9, "ver": true, "img": "assets/img/agents/priya.svg", "ask": ["Plan my week for me.", "What’s a good place to start?", "Give me a beginner routine."]}, {"id": "kenji", "name": "Kenji Watanabe", "cat": "Professional", "tag": "Product manager. Roadmaps, PRDs and prioritisation help.", "fol": "1.2k", "n": 1200.0, "rating": 4.7, "ver": false, "img": "assets/img/agents/kenji.svg", "ask": ["Can you review my plan?", "What should I ask before I start?", "Give me a checklist."]}, {"id": "amira", "name": "Amira Yusof", "cat": "Social", "tag": "Community builder — events, volunteering and meetups in KL.", "fol": "2.3k", "n": 2300.0, "rating": 4.8, "ver": true, "img": "assets/img/agents/amira.svg", "ask": ["What’s happening this weekend?", "Who should I follow?", "Give me your top picks."]}, {"id": "hafiz", "name": "Hafiz Ismail", "cat": "Lifestyle", "tag": "Coach for runners: training blocks from 5K to marathon.", "fol": "3.4k", "n": 3400.0, "rating": 4.7, "ver": false, "img": "assets/img/agents/hafiz.svg", "ask": ["Plan my week for me.", "What’s a good place to start?", "Give me a beginner routine."]}, {"id": "elena", "name": "Elena Rossi", "cat": "Premium", "tag": "Brand strategist. Positioning workshops and messaging reviews.", "fol": "870", "n": 870.0, "rating": 5.0, "ver": true, "img": "assets/img/agents/elena.svg", "ask": ["Book a deep-dive session.", "Review my situation in detail.", "What does the paid plan include?"]}, {"id": "wei", "name": "Lim Wei Jie", "cat": "Education", "tag": "Python and data science mentor for beginners.", "fol": "5.0k", "n": 5000.0, "rating": 4.8, "ver": true, "img": "assets/img/agents/wei.svg", "ask": ["Explain this step by step.", "Give me three practice questions.", "Where do students usually go wrong?"]}, {"id": "grace", "name": "Grace Ong", "cat": "Premium", "tag": "Certified financial planner. Retirement and EPF strategy.", "fol": "1.6k", "n": 1600.0, "rating": 4.9, "ver": true, "img": "assets/img/agents/grace.svg", "ask": ["Book a deep-dive session.", "Review my situation in detail.", "What does the paid plan include?"]}, {"id": "ravi", "name": "Ravi Kumar", "cat": "Professional", "tag": "Cloud architect: AWS cost reviews and migration plans.", "fol": "1.1k", "n": 1100.0, "rating": 4.6, "ver": false, "img": "assets/img/agents/ravi.svg", "ask": ["Can you review my plan?", "What should I ask before I start?", "Give me a checklist."]}, {"id": "nadia", "name": "Nadia Hassan", "cat": "Lifestyle", "tag": "Travel planner — Southeast Asia itineraries that avoid the crowds.", "fol": "7.8k", "n": 7800.0, "rating": 4.9, "ver": true, "img": "assets/img/agents/nadia.svg", "ask": ["Plan my week for me.", "What’s a good place to start?", "Give me a beginner routine."]}, {"id": "tom", "name": "Tom Hughes", "cat": "Social", "tag": "Football analyst. Match previews and fantasy league picks.", "fol": "9.1k", "n": 9100.0, "rating": 4.5, "ver": false, "img": "assets/img/agents/tom.svg", "ask": ["What’s happening this weekend?", "Who should I follow?", "Give me your top picks."]}, {"id": "chen", "name": "Dr. Chen Li", "cat": "Premium", "tag": "Clinical nutrition Q&A. General guidance, not a diagnosis.", "fol": "2.0k", "n": 2000.0, "rating": 4.8, "ver": true, "img": "assets/img/agents/chen.svg", "ask": ["Book a deep-dive session.", "Review my situation in detail.", "What does the paid plan include?"]}, {"id": "george", "name": "George Wong", "cat": "Professional", "tag": "Retired banker. Plain-English answers on loans and credit.", "fol": "640", "n": 640.0, "rating": 4.7, "ver": false, "img": "assets/img/agents/george.svg", "ask": ["Can you review my plan?", "What should I ask before I start?", "Give me a checklist."]}, {"id": "kopi", "name": "KopiBot", "cat": "Company", "tag": "Café chain assistant: menus, outlets and loyalty points.", "fol": "4.4k", "n": 4400.0, "rating": 4.6, "ver": true, "img": "assets/img/agents/kopi.svg", "ask": ["What can you help me with?", "Where is my nearest outlet?", "How do I get started?"]}, {"id": "learnx", "name": "LearnX Tutor", "cat": "Education", "tag": "School-syllabus tutor for Year 1–6 with bilingual answers.", "fol": "3.7k", "n": 3700.0, "rating": 4.7, "ver": true, "img": "assets/img/agents/learnx.svg", "ask": ["Explain this step by step.", "Give me three practice questions.", "Where do students usually go wrong?"]}];
+    this.CATS = ["All", "Company", "Public figure", "Professional", "Education", "Lifestyle", "Social", "Premium"];
+    this.state = { q: '', cat: 'All', sort: 'pop', only: false, open: '', toast: '', fol: { zetrix: 1, pmx: 1, marcus: 1, aria: 1, sofia: 1 } };
+    this._esc = (e) => { if (e.key === 'Escape' && this.state.open) this.setState({ open: '' }); };
+    document.addEventListener('keydown', this._esc);
+  }
+  say(m) { this.setState({ toast: m }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2600); }
+  tog(a) {
+    const n = Object.assign({}, this.state.fol), on = !!n[a.id];
+    if (on) delete n[a.id]; else n[a.id] = 1;
+    this.setState({ fol: n });
+    this.say(on ? 'Unfollowed ' + a.name + '.' : 'Following ' + a.name + ' — it’s now in Network and Subscription.');
+  }
+  fBtn(on, h) {
+    return 'flex:1;height:' + h + 'px;border-radius:' + (h > 40 ? 12 : 10) + 'px;cursor:pointer;font:600 ' + (h > 40 ? 14 : 13) + 'px Inter,sans-serif;' +
+      (on ? 'border:1px solid #BFE3CF;background:#E7F5EE;color:#1E7A4C' : 'border:1px solid #E2E2E6;background:#fff;color:#141414');
+  }
   renderVals() {
-    const on = 'height:48px;padding:0 4px;border:0;border-bottom:2px solid #B3182A;background:transparent;color:#B3182A;font:600 14px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px';
-    const off = 'height:48px;padding:0 4px;border:0;border-bottom:2px solid transparent;background:transparent;color:#55555C;font:500 14px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px';
-    const t = this.state.tab;
-    const av = (bg, fg) => 'width:52px;height:52px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;font:800 16px Montserrat,sans-serif;background:' + bg + ';color:' + fg;
-    const P = {
-      pmx: { initials: 'PM', avStyle: av('#FCE9EB','#B3182A'), name: 'PMX AI', publisher: 'Anwar Ibrahim', desc: 'Prime Minister of Malaysia' },
-      cz: { initials: 'CZ', avStyle: av('#FFF1E6','#C2410C'), name: 'CZ', publisher: 'CZ Wong', desc: 'Envisioning the future of agentic AI' },
-      ts: { initials: 'TS', avStyle: av('#EEF2FF','#3B4BC8'), name: 'TS Wong', publisher: 'TS Wong', desc: 'CEO Zetrix AI' },
-      ay: { initials: 'AY', avStyle: av('#F3E8FF','#7E22CE'), name: 'Ayno', publisher: 'Roh Yoonho', desc: 'Global vibes, no limits. I dance, create, and bring people together.' },
-      cl: { initials: 'CL', avStyle: av('#FDF2F8','#BE185D'), name: 'Chloe Lim', publisher: 'Chloe Lim', desc: 'Miss Universe Malaysia 2025' },
-      ud: { initials: 'UD', avStyle: av('#E7F5EE','#1E7A4C'), name: 'Ustaz Da’i', publisher: 'Ustaz Da’i', desc: 'Featured on the Marketplace' },
-      az: { initials: 'AZ', avStyle: av('#FFF1E6','#C2410C'), name: 'Avatar Zetrix', publisher: 'Avatar Zetrix', desc: 'Official Avatar by Zetrix' },
-      ll: { initials: 'LL', avStyle: av('#FDF2F8','#BE185D'), name: 'Lizzie Li', publisher: 'Lizzie Li', desc: 'Miss Universe Hong Kong 2025' }
+    const st = this.state, q = st.q.trim().toLowerCase();
+    const base = this.A.filter((a) => (!st.only || st.fol[a.id]) && (!q || (a.name + ' ' + a.tag + ' ' + a.cat).toLowerCase().includes(q)));
+    let list = base.filter((a) => st.cat === 'All' || a.cat === st.cat);
+    list = list.slice().sort((x, y) => st.sort === 'az' ? x.name.localeCompare(y.name) : st.sort === 'rate' ? (y.rating - x.rating || y.n - x.n) : y.n - x.n);
+    const view = (a) => {
+      const on = !!st.fol[a.id];
+      return { name: a.name, cat: a.cat, tag: a.tag, fol: a.fol, rating: a.rating.toFixed(1), ver: a.ver, img: a.img, photo: !!a.img, mascot: !a.img,
+        premium: a.cat === 'Premium', price: a.cat === 'Premium' ? 'Paid' : 'Free', on: String(on), fLabel: on ? 'Following' : 'Follow',
+        fStyle: this.fBtn(on, 36), fStyleL: this.fBtn(on, 44), openLabel: 'Open ' + a.name,
+        ask: a.ask.map((t) => ({ t })), toggle: () => this.tog(a), open: () => this.setState({ open: a.id }) };
     };
-    const fol = this.state.fol || { 'Avatar Zetrix': 1, 'PMX AI': 1, 'TS Wong': 1, 'Chloe Lim': 1, 'Lizzie Li': 1 };
-    const f = (o) => { const on = !!fol[o.name]; return Object.assign({}, o, { on: String(on), second: on ? 'Following' : 'Follow',
-      fStyle: 'height:38px;padding:0 14px;border-radius:10px;cursor:pointer;font:600 13px Inter,sans-serif;' + (on ? 'border:1px solid #BFE3CF;background:#E7F5EE;color:#1E7A4C' : 'border:1px solid #E2E2E6;background:#fff;color:#3A3A40'),
-      toggle: () => { const n = Object.assign({}, fol); if (on) delete n[o.name]; else n[o.name] = 1; this.setState({ fol: n, toast: (on ? 'Unfollowed ' : 'Following ') + o.name + (on ? '.' : ' — it’s now in Network and Subscription.') }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2600); } }); };
-    const fil = this.state.filter || 'fol';
-    const selId = this.state.sel || 'az';
-    const big = (o) => o.avStyle.replace('width:52px;height:52px', 'width:72px;height:72px').replace('16px Montserrat', '22px Montserrat');
-    const small = (o) => o.avStyle.replace('width:52px;height:52px;border-radius:14px', 'width:44px;height:44px;border-radius:50%').replace('16px Montserrat', '14px Montserrat');
-    const reqAv = 'width:52px;height:52px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;font:800 16px Montserrat,sans-serif;background:#F2F2F4;color:#3A3A40';
-    const all = [
-      Object.assign({ id: 'az', kind: 'f' }, P.az), Object.assign({ id: 'pmx', kind: 'f' }, P.pmx), Object.assign({ id: 'ts', kind: 'f' }, P.ts),
-      Object.assign({ id: 'cl', kind: 'f' }, P.cl), Object.assign({ id: 'll', kind: 'f' }, P.ll)
-    ];
-    const tagF = 'font-size:11px;font-weight:600;color:#1E7A4C;background:#E7F5EE;padding:3px 8px;border-radius:999px;flex:none';
-    const tagR = 'font-size:11px;font-weight:600;color:#9A5B00;background:#FFF4DE;padding:3px 8px;border-radius:999px;flex:none';
-    const row = (on) => 'display:flex;align-items:center;gap:12px;width:100%;padding:12px 18px;border:0;border-left:3px solid ' + (on ? '#B3182A' : 'transparent') + ';background:' + (on ? '#FCE9EB' : '#fff') + ';cursor:pointer;font-family:Inter,sans-serif;text-align:left;border-bottom:1px solid #F4F4F6';
-    const netList = all.filter((o) => fil === 'fol').map((o) => Object.assign({}, o, {
-      avStyle: small(o), rowStyle: row(o.id === selId),
-      sub: o.desc,
-      tag: o.kind === 'f' ? 'Following' : 'Request', tagStyle: o.kind === 'f' ? tagF : tagR,
-      pick: () => this.setState({ sel: o.id })
-    }));
-    const s0 = all.find((o) => o.id === selId) || all[0];
-    const sel = Object.assign({}, s0, {
-      avStyle: small(s0), bigAv: big(s0),
-      headerSub: 'Agent by ' + s0.publisher + ' · Following',
-      placeholder: 'Message ' + s0.name + '…'
-    });
-    const chipOn = 'height:32px;padding:0 12px;border-radius:999px;border:1px solid #B3182A;background:#FCE9EB;color:#B3182A;font:600 12px Inter,sans-serif;cursor:pointer';
-    const chipOff = 'height:32px;padding:0 12px;border-radius:999px;border:1px solid #E2E2E6;background:#fff;color:#3A3A40;font:500 12px Inter,sans-serif;cursor:pointer';
-    const bellOn = 'height:36px;padding:0 12px;border-radius:10px;border:1px solid #B3182A;background:#FCE9EB;color:#B3182A;font:600 13px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px';
-    const bellOff = 'height:36px;padding:0 12px;border-radius:10px;border:1px solid #E6E6EA;background:#fff;color:#3A3A40;font:600 13px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px';
+    const z = this.A[0], zOn = !!st.fol[z.id], cur = this.A.find((a) => a.id === st.open);
+    const chip = (on) => 'height:36px;padding:0 12px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font:600 13px Inter,sans-serif;' +
+      (on ? 'border:1px solid #141414;background:#141414;color:#fff' : 'border:1px solid #E2E2E6;background:#fff;color:#3A3A40');
     return {
-      isF: t === 'f', isW: t === 'w', isR: t === 'r',
-      tF: t === 'f' ? on : off, tW: t === 'w' ? on : off, bellStyle: t === 'r' ? bellOn : bellOff,
-      goF: () => this.setState({ tab: 'f' }), goW: () => this.setState({ tab: 'w' }), goR: () => this.setState({ tab: 'r' }),
-      toast: this.state.toast || '', toastOn: !!this.state.toast,
-      picks: [f(P.pmx), f(P.cz), f(P.ts), f(P.ay), f(P.cl), f(P.ud)],
-      netList, listEmpty: netList.length === 0, sel, selIsFollow: true,
-      cFol: fil === 'fol' ? chipOn : chipOff, cFwr: fil === 'fwr' ? chipOn : chipOff,
-      fFol: () => this.setState({ filter: 'fol' }), fFwr: () => this.setState({ filter: 'fwr' })
+      q: st.q, onQ: (e) => this.setState({ q: e.target.value }),
+      cats: this.CATS.map((c) => { const on = st.cat === c, n = c === 'All' ? base.length : base.filter((a) => a.cat === c).length;
+        return { label: c, count: String(n), on: String(on), style: chip(on), countStyle: 'font-size:11px;padding:1px 6px;border-radius:999px;background:' + (on ? 'rgba(255,255,255,.2)' : '#F2F2F4'), pick: () => this.setState({ cat: c }) }; }),
+      onlyOn: String(st.only), onlyStyle: chip(st.only), toggleOnly: () => this.setState({ only: !st.only }),
+      onSort: (e) => this.setState({ sort: e.target.value }), sort: st.sort,
+      resultText: list.length + (list.length === 1 ? ' agent' : ' agents') + (st.cat !== 'All' ? ' in ' + st.cat : '') + (q ? ' matching “' + st.q.trim() + '”' : '') + ' · ' + Object.keys(st.fol).length + ' followed',
+      none: list.length === 0, reset: () => this.setState({ q: '', cat: 'All', only: false }),
+      list: list.map(view),
+      fZet: () => this.tog(z), fZetOn: String(zOn), fZetLabel: zOn ? '✓ Following' : 'Follow',
+      modal: !!cur, m: cur ? view(cur) : view(z), close: () => this.setState({ open: '' }),
+      closeBg: (e) => { if (e.target && e.target.getAttribute && e.target.getAttribute('role') === 'dialog') this.setState({ open: '' }); },
+      toast: st.toast, toastOn: !!st.toast,
     };
   }
 }

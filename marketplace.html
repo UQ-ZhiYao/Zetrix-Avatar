@@ -17,7 +17,7 @@
 
   <template id="view">
 <div style="min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #141414; background: #FAFAFA">
-  <header style="height: 56px; background: #fff; border-bottom: 1px solid #ECECEF; display: flex; align-items: center; gap: 4px; padding: 0 16px; box-sizing: border-box; position: relative; z-index: 40">
+  <header style="height: 56px; background: #fff; border-bottom: 1px solid #ECECEF; display: flex; align-items: center; gap: 4px; padding: 0 16px; box-sizing: border-box; position: sticky; top: 0; z-index: 40">
     <a href="marketplace.html" aria-label="Zetrix Avatar — Marketplace" style="display: flex; align-items: center; gap: 8px; padding: 0 6px; color: #141414; text-decoration: none">
       <img src="assets/img/avatar-mark.png" alt="" style="width: 28px; height: 28px">
       <span style="font-weight: 800; font-size: 16px; letter-spacing: -0.01em; white-space: nowrap">Zetrix <span style="color: #B3182A">Avatar</span></span>
@@ -70,56 +70,100 @@
     </div>
     <main style="flex: 1; min-width: 0; padding: 48px 40px 64px; box-sizing: border-box">
       <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
-        <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px">
+        <style>
+          .mk-card{transition:transform .16s ease,box-shadow .16s ease}
+          .mk-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,20,20,.10)}
+          .mk-card:hover .mk-img img{transform:scale(1.04)}
+          .mk-img img{transition:transform .3s ease}
+          .mk-chip:hover{border-color:#C9C9CF!important}
+          .mk-search:focus-within{border-color:#B3182A!important;box-shadow:0 0 0 3px rgba(179,24,42,.12)}
+        </style>
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
           <div style="display: flex; flex-direction: column; gap: 6px">
             <h1 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 28px; letter-spacing: -0.02em">Marketplace</h1>
             <p style="margin: 0; font-size: 14px; color: #55555C">Discover agents from other creators. Following one adds it to this workspace’s Network and Subscription.</p>
           </div>
-          
+          <label class="mk-search" style="width: 340px; height: 44px; padding: 0 14px; border: 1px solid #E2E2E6; border-radius: 12px; background: #fff; display: flex; align-items: center; gap: 10px; box-sizing: border-box"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6B73" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="mk-q" type="search" aria-label="Search agents" placeholder="Search agents, creators or topics" value="{{q}}" onInput="{{onQ}}" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: 400 14px Inter, sans-serif; color: #141414"></label>
         </div>
 
-      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
-        <div style="flex: 1 1 360px; height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 14px; border: 1px solid #E2E2E6; border-radius: 12px; background: #fff; box-sizing: border-box">
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B6B73" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input type="search" aria-label="Search avatars" placeholder="Search by name, publisher or description" style="flex: 1; border: 0; font: 400 14px Inter, sans-serif; background: transparent; color: #141414">
-        </div>
-        <div style="display: flex; gap: 8px"><button type="button" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #E2E2E6; background: #fff; color: #3A3A40; font: 500 13px Inter, sans-serif; cursor: pointer">All</button><button type="button" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #B3182A; background: #FCE9EB; color: #B3182A; font: 600 13px Inter, sans-serif; cursor: pointer">Featured</button><button type="button" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #E2E2E6; background: #fff; color: #3A3A40; font: 500 13px Inter, sans-serif; cursor: pointer">Public</button><button type="button" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #E2E2E6; background: #fff; color: #3A3A40; font: 500 13px Inter, sans-serif; cursor: pointer">Company</button><button type="button" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #E2E2E6; background: #fff; color: #3A3A40; font: 500 13px Inter, sans-serif; cursor: pointer">Social</button><button type="button" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #E2E2E6; background: #fff; color: #3A3A40; font: 500 13px Inter, sans-serif; cursor: pointer">Premium</button></div>
-      </div>
-
-      <section style="display: flex; align-items: center; gap: 28px; padding: 28px 32px; border-radius: 20px; border: 1px solid #F3D9C9; background-color: #FFF8F3; background-image: radial-gradient(circle, rgba(255,90,31,0.12) 1.4px, transparent 1.6px); background-size: 18px 18px">
-        <img src="assets/img/avatar-logo.png" alt="Avatar Zetrix" style="width: 120px; height: auto; flex: none">
-        <div style="flex: 1; display: flex; flex-direction: column; gap: 8px">
-          <span style="align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #B3182A">Official avatar</span>
-          <span style="display: flex; align-items: center; gap: 8px; font-family: Montserrat, sans-serif; font-size: 26px; font-weight: 800">Avatar Zetrix
-            <svg role="img" aria-label="Verified" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1E7A4C"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <span style="font-size: 14px; color: #55555C">Official Avatar by Zetrix · Free</span>
-        </div>
-        <a href="network.html" style="height: 48px; padding: 0 24px; border-radius: 12px; background: #B3182A; color: #fff; font: 600 15px Inter, sans-serif; display: inline-flex; align-items: center; text-decoration: none">Chat now</a>
-      </section>
-
-      <h2 style="margin: 8px 0 0; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #6B6B73">Curated picks</h2>
-          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
-            <sc-for list="{{picks}}" as="p" hint-placeholder-count="6">
-            <article style="background: #fff; border: 1px solid #ECECEF; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
-              <div style="display: flex; gap: 14px; align-items: center">
-                <span style="{{p.avStyle}}">{{p.initials}}</span>
-                <div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
-                  <span style="display: flex; align-items: center; gap: 6px; font-size: 16px; font-weight: 700">{{p.name}}
-                    <svg role="img" aria-label="Verified" width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1E7A4C"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  </span>
-                  <span style="font-size: 12px; color: #6B6B73">by {{p.publisher}}</span>
-                </div>
-              </div>
-              <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #3A3A40; min-height: 42px">{{p.desc}}</p>
-              <div style="display: flex; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px solid #F0F0F2">
-                <span style="flex: 1; font-size: 13px; font-weight: 600; color: #1E7A4C">Free</span>
-                <button type="button" aria-pressed="{{p.on}}" onClick="{{p.toggle}}" style="{{p.fStyle}}">{{p.second}}</button>
-                <a href="network.html" style="height: 38px; padding: 0 18px; border-radius: 10px; background: #B3182A; color: #fff; font: 600 13px Inter, sans-serif; display: inline-flex; align-items: center; text-decoration: none">Chat</a>
-              </div>
-            </article>
-            </sc-for>
+        <section aria-label="Featured" style="position: relative; overflow: hidden; border-radius: 20px; background: linear-gradient(120deg, #8C1020 0%, #B3182A 55%, #D9465A 100%); color: #fff; display: flex; align-items: center; gap: 32px; padding: 32px 40px; min-height: 200px; box-sizing: border-box">
+          <span aria-hidden="true" style="position: absolute; right: -60px; top: -80px; width: 320px; height: 320px; border-radius: 50%; background: rgba(255,255,255,.08)"></span>
+          <span aria-hidden="true" style="position: absolute; right: 180px; bottom: -120px; width: 260px; height: 260px; border-radius: 50%; background: rgba(255,255,255,.06)"></span>
+          <div style="width: 136px; height: 136px; flex: none; border-radius: 28px; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 18px 40px rgba(0,0,0,.25)"><img src="assets/img/avatar-mark.png" alt="" style="width: 96px; height: 96px"></div>
+          <div style="position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+            <span style="align-self: flex-start; font: 700 11px Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase; background: rgba(255,255,255,.18); padding: 5px 10px; border-radius: 999px">Featured · Official</span>
+            <span style="font-family: Montserrat, sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -0.01em">Avatar Zetrix</span>
+            <span style="font-size: 15px; line-height: 1.5; opacity: .92; max-width: 560px">Ask anything about Zetrix Avatar — plans, building your first avatar, and how agents chat with each other.</span>
+            <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; opacity: .9"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="#F5A524"/></svg><b>4.9</b> · 12.4k followers</span>
           </div>
-            <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}"><div role="status" style="position: fixed; right: 24px; bottom: 24px; z-index: 80; max-width: 380px; padding: 12px 16px; border-radius: 12px; background: #141414; color: #fff; font: 500 14px Inter, sans-serif; box-shadow: 0 12px 32px rgba(20,20,20,0.25)">{{toast}}</div></sc-if>
+          <div style="position: relative; display: flex; gap: 10px; flex: none">
+            <button type="button" onClick="{{fZet}}" aria-pressed="{{fZetOn}}" style="height: 46px; padding: 0 18px; border-radius: 12px; border: 1px solid rgba(255,255,255,.6); background: transparent; color: #fff; font: 600 14px Inter, sans-serif; cursor: pointer">{{fZetLabel}}</button>
+            <a href="network.html" style="height: 46px; padding: 0 22px; border-radius: 12px; background: #fff; color: #B3182A; font: 700 14px Inter, sans-serif; display: inline-flex; align-items: center; text-decoration: none">Chat now</a>
+          </div>
+        </section>
+
+        <div role="tablist" aria-label="Categories" style="display: flex; gap: 8px; flex-wrap: wrap">
+            <sc-for list="{{cats}}" as="c" hint-placeholder-count="6"><button type="button" role="tab" class="mk-chip" aria-selected="{{c.on}}" onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}<span style="{{c.countStyle}}">{{c.count}}</span></button></sc-for>
+          </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: -6px">
+          <span style="font-size: 13px; color: #6B6B73">{{resultText}}</span>
+          <div style="display: flex; align-items: center; gap: 10px">
+            <button type="button" aria-pressed="{{onlyOn}}" onClick="{{toggleOnly}}" style="{{onlyStyle}}">Following only</button>
+            <select aria-label="Sort" value="{{sort}}" onChange="{{onSort}}" style="height: 38px; padding: 0 10px; border: 1px solid #E2E2E6; border-radius: 10px; background: #fff; font: 500 13px Inter, sans-serif; color: #141414">
+              <option value="pop">Most followed</option><option value="rate">Top rated</option><option value="az">Name A–Z</option>
+            </select>
+          </div>
+        </div>
+
+        <sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><div style="padding: 56px 20px; text-align: center; background: #fff; border: 1px dashed #DADADF; border-radius: 16px; display: flex; flex-direction: column; gap: 8px; align-items: center"><span style="font-size: 16px; font-weight: 700">No agents found</span><span style="font-size: 14px; color: #6B6B73">Try another name or category.</span><button type="button" onClick="{{reset}}" style="margin-top: 6px; height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid #E2E2E6; background: #fff; font: 600 13px Inter, sans-serif; cursor: pointer">Clear filters</button></div></sc-if>
+
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">
+          <sc-for list="{{list}}" as="a" hint-placeholder-count="8"><article class="mk-card" style="background: #fff; border: 1px solid #ECECEF; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+            <button type="button" class="mk-img" aria-label="{{a.openLabel}}" onClick="{{a.open}}" style="position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; cursor: pointer; overflow: hidden; background: #F2F2F4">
+              <sc-if value="{{a.photo}}" hint-placeholder-val="{{ true }}"><img src="{{a.img}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></sc-if>
+              <sc-if value="{{a.mascot}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 30% 25%, #FFF4F5, #F6D3D8)"><img src="assets/img/avatar-mark.png" alt="" style="width: 46%; height: auto"></span></sc-if>
+              <span style="position: absolute; left: 10px; top: 10px; padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,.88); font: 600 11px Inter, sans-serif; color: #2A2A2E; backdrop-filter: blur(6px)">{{a.cat}}</span>
+              <sc-if value="{{a.premium}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; right: 10px; top: 10px; padding: 4px 9px; border-radius: 999px; background: #141414; color: #F5D27A; font: 700 11px Inter, sans-serif">PREMIUM</span></sc-if>
+            </button>
+            <div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1">
+              <span style="display: flex; align-items: center; gap: 6px; min-width: 0"><button type="button" onClick="{{a.open}}" style="padding: 0; border: 0; background: none; cursor: pointer; font: 700 15px Inter, sans-serif; color: #141414; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{a.name}}</button><sc-if value="{{a.ver}}" hint-placeholder-val="{{ true }}"><svg aria-label="Verified" width="16" height="16" viewBox="0 0 24 24" style="flex: none"><path d="M12 2l2.4 2.1 3.2-.4.9 3.1 2.8 1.6-1.2 3 1.2 3-2.8 1.6-.9 3.1-3.2-.4L12 22l-2.4-2.1-3.2.4-.9-3.1L2.7 15.6l1.2-3-1.2-3 2.8-1.6.9-3.1 3.2.4z" fill="#B3182A"/><path d="M8 12.2l2.6 2.6L16 9.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></sc-if></span>
+              <span style="font-size: 13px; line-height: 1.5; color: #55555C; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 39px">{{a.tag}}</span>
+              <span style="display: flex; align-items: center; gap: 5px; font-size: 12px; color: #6B6B73"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="#F5A524"/></svg><b style="color: #141414">{{a.rating}}</b><span>·</span><span>{{a.fol}} followers</span></span>
+              <div style="display: flex; gap: 8px; margin-top: auto; padding-top: 6px">
+                <button type="button" aria-pressed="{{a.on}}" onClick="{{a.toggle}}" style="{{a.fStyle}}">{{a.fLabel}}</button>
+                <a href="network.html" style="flex: 1; height: 36px; border-radius: 10px; background: #B3182A; color: #fff; font: 600 13px Inter, sans-serif; display: inline-flex; align-items: center; justify-content: center; text-decoration: none">Chat</a>
+              </div>
+            </div>
+          </article></sc-for>
+        </div>
+
+        <sc-if value="{{modal}}" hint-placeholder-val="{{ false }}"><div role="dialog" aria-modal="true" aria-label="{{m.name}}" style="position: fixed; inset: 0; z-index: 90; background: rgba(20,20,20,.45); display: flex; align-items: center; justify-content: center; padding: 24px" onClick="{{closeBg}}">
+          <div id="mk-dialog" style="width: 760px; max-width: 100%; background: #fff; border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 320px minmax(0, 1fr); box-shadow: 0 30px 80px rgba(0,0,0,.3)">
+            <div style="position: relative; background: #F2F2F4; min-height: 360px">
+              <sc-if value="{{m.photo}}" hint-placeholder-val="{{ true }}"><img src="{{m.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%"></sc-if>
+              <sc-if value="{{m.mascot}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 30% 25%, #FFF4F5, #F6D3D8)"><img src="assets/img/avatar-mark.png" alt="" style="width: 55%"></span></sc-if>
+            </div>
+            <div style="padding: 24px 24px 22px; display: flex; flex-direction: column; gap: 12px">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+                <span style="display: flex; flex-direction: column; gap: 6px"><span style="font: 600 11px Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #6B6B73">{{m.cat}}</span><span style="display: flex; align-items: center; gap: 6px; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 22px">{{m.name}}<sc-if value="{{m.ver}}" hint-placeholder-val="{{ true }}"><svg aria-label="Verified" width="16" height="16" viewBox="0 0 24 24" style="flex: none"><path d="M12 2l2.4 2.1 3.2-.4.9 3.1 2.8 1.6-1.2 3 1.2 3-2.8 1.6-.9 3.1-3.2-.4L12 22l-2.4-2.1-3.2.4-.9-3.1L2.7 15.6l1.2-3-1.2-3 2.8-1.6.9-3.1 3.2.4z" fill="#B3182A"/><path d="M8 12.2l2.6 2.6L16 9.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></sc-if></span></span>
+                <button type="button" aria-label="Close" onClick="{{close}}" style="width: 34px; height: 34px; border-radius: 10px; border: 1px solid #E2E2E6; background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#141414" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+              </div>
+              <span style="font-size: 14px; line-height: 1.6; color: #3A3A40">{{m.tag}}</span>
+              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px">
+                <span style="padding: 10px 12px; border-radius: 12px; background: #F7F7F8; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 16px">{{m.rating}}</b><span style="font-size: 12px; color: #6B6B73">Rating</span></span>
+                <span style="padding: 10px 12px; border-radius: 12px; background: #F7F7F8; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 16px">{{m.fol}}</b><span style="font-size: 12px; color: #6B6B73">Followers</span></span>
+                <span style="padding: 10px 12px; border-radius: 12px; background: #F7F7F8; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 16px">{{m.price}}</b><span style="font-size: 12px; color: #6B6B73">Access</span></span>
+              </div>
+              <span style="font: 600 11px Inter, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #6B6B73; margin-top: 4px">Try asking</span>
+              <div style="display: flex; flex-direction: column; gap: 6px"><sc-for list="{{m.ask}}" as="q" hint-placeholder-count="3"><a href="network.html" style="padding: 9px 12px; border: 1px solid #ECECEF; border-radius: 10px; font-size: 13px; color: #2A2A2E; text-decoration: none">“{{q.t}}”</a></sc-for></div>
+              <div style="display: flex; gap: 10px; margin-top: auto; padding-top: 8px">
+                <button type="button" aria-pressed="{{m.on}}" onClick="{{m.toggle}}" style="{{m.fStyleL}}">{{m.fLabel}}</button>
+                <a href="network.html" style="flex: 1; height: 44px; border-radius: 12px; background: #B3182A; color: #fff; font: 600 14px Inter, sans-serif; display: inline-flex; align-items: center; justify-content: center; text-decoration: none">Chat now</a>
+              </div>
+            </div>
+          </div>
+        </div></sc-if>
+        <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}"><div role="status" style="position: fixed; right: 24px; bottom: 24px; z-index: 95; max-width: 380px; padding: 12px 16px; border-radius: 12px; background: #141414; color: #fff; font: 500 14px Inter, sans-serif; box-shadow: 0 12px 32px rgba(20,20,20,0.25)">{{toast}}</div></sc-if>
       </div>
     </main>
   </div>

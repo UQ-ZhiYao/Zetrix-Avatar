@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+<defs><linearGradient id="bpmxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F2A44"/><stop offset="1" stop-color="#3E6FB0"/></linearGradient>
+<filter id="bpmxb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+<filter id="bpmxs" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-opacity="0.25"/></filter></defs>
+<rect width="400" height="300" fill="url(#bpmxg)"/>
+<g filter="url(#bpmxb)" opacity="0.55"><circle cx="70" cy="60" r="80" fill="#fff"/><circle cx="350" cy="260" r="90" fill="#000" opacity="0.4"/></g>
+<rect x="140" y="90" width="120" height="120" rx="30" fill="#fff" filter="url(#bpmxs)"/>
+<text x="200" y="168" text-anchor="middle" font-family="Montserrat, Inter, sans-serif" font-weight="800" font-size="46" fill="#3E6FB0">PMX</text>
+</svg>

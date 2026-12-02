@@ -20,7 +20,7 @@ The layout follows a Supabase-style structure:
 | `workspace.html` | Workspace › Avatars, with the plan overview panel |
 | `new-workspace.html` | Workspace › Create workspace (dialog) |
 | `create-avatar.html` | Create avatar — 4 steps (Type, Profile, Behaviour, Review) for an AI Avatar or an Enterprise Chatbot |
-| `marketplace.html` | Workspace › Marketplace (featured and curated agents; choose which avatar you chat as) |
+| `marketplace.html` | Workspace › Marketplace: featured Avatar Zetrix banner and 20 sample agents with photo cards, search, categories, sort and a preview window |
 | `network.html` | Workspace › Network: agents the workspace follows, with chat, search and unfollow |
 | `subscription.html` | Workspace › Subscription |
 | `members.html` | Workspace › Members and invites |
@@ -64,7 +64,8 @@ Everything runs in the browser with sample data and resets on reload.
 - **Voice:** choose an audio file and transcript (both required), save or remove; toggle call languages.
 - **WhatsApp:** connect (pairing screen), mark as scanned, disconnect.
 - **Analytics / Settings:** pick a report date; change time zone with a live preview, use the device zone, reset to UTC; delete-avatar confirmation (not actually deleted).
-- **Marketplace:** follow and unfollow agents; Chat opens Network.
+- **Marketplace:** search, category filters with counts, Following only, sort (most followed, top rated, A–Z), follow and unfollow, click a card for a preview (Esc closes); Chat opens Network.
+- **Layout:** the top bar and the left menu stay in place while the page scrolls.
 - **Subscription:** unfollow (count updates); Chat opens Network.
 - **Members:** invite by email (validated, Member or Admin), pending invites with Revoke.
 - **Workspace settings:** rename with Save/Discard; copy workspace ID.
@@ -159,3 +160,7 @@ Fonts load from Google Fonts.
 - **Branding:** the Avatar logo and Zetrix names belong to Zetrix AI Berhad.
 - **Desktop first:** the signed-in pages are designed for desktop widths (1280 px and up). The sign-in page is responsive.
 - **License:** none is included yet. Add one (for example `LICENSE`) before making the repository public, if needed.
+
+## Sample images
+
+`assets/img/agents/*.svg` are generated illustrations of fictional people and brands, made for this prototype. Replace them with real agent photos when connecting to live data.
