@@ -20,7 +20,10 @@ The layout follows a Supabase-style structure:
 | `workspace.html` | Workspace › Avatars, with the plan overview panel |
 | `new-workspace.html` | Workspace › Create workspace (dialog) |
 | `create-avatar.html` | Create avatar — 4 steps (Type, Profile, Behaviour, Review) for an AI Avatar or an Enterprise Chatbot |
-| `avatar-bots.html` | Workspace › Avatar bots: Pro gate with 3-day free trial, My bots (search, sort, pause/resume), Skills (hub, my skills, install/enable, upload) |
+| `bot-chat.html` | Avatar bot › Chat: tasks grouped by project, task conversation, status, power, bot email |
+| `bot-skills.html` | Avatar bot › Skills: installed, Skill hub, upload |
+| `bot-integrations.html` | Avatar bot › Integrations: Telegram, Gmail, X, WhatsApp, WhatsApp Business |
+| `bot-settings.html` | Avatar bot › Settings: profile, time zone, website widget, activity, remove |
 | `create-bot.html` | Create a bot: name (with ideas), personality (optional), review |
 | `marketplace.html` | Workspace › Marketplace: featured Avatar Zetrix banner and 20 sample agents as compact cards with a round photo, search, categories, sort and a preview window |
 | `network.html` | Workspace › Network: agents the workspace follows, with chat, search and unfollow |
@@ -74,7 +77,7 @@ Everything runs in the browser with sample data and resets on reload.
 - **Workspace settings:** rename with Save/Discard; copy workspace ID.
 - **Chat pages (Test chat, Network, Conversations):** fill the whole area beside the left menu — no page title, list on the left, chat on the right.
 - **Conversations:** inbox with search, All / Needs you / AI handled filters, unread counts, transcript, Take over / Hand back to AI, reply as yourself, Excel/PDF export (demo).
-- **Avatar bots:** sits next to Avatars in the workspace menu; also reachable from the avatar switcher (Create avatar bot) and from Create avatar (Create a bot instead). Billing shows Pro $49.99/mo (3-day free trial) and Enterprise $199.99/mo.
+- **Avatar bots:** listed with AI avatars on the Avatars page (All / AI avatars / Avatar bots), created from Avatars › New › Avatar bot or the avatar switcher, and used from their own Chat page. Pricing (Pro $49.99/mo with 3-day trial, Enterprise $199.99/mo) lives only in Billing & usage.
 - **Test chat:** send with Enter, typing indicator, demo replies, multiple chats, New chat, Clear.
 - **Account:** edit your name (initials update live); change password with live rule checks; turn on two-factor with a 6-digit code and get recovery codes; add and remove passkeys; add a phone with an SMS code; connect Google; sign out everywhere; delete-account confirmation (type DELETE; not actually deleted).
 - **Create avatar:** 4-step wizard for both avatar types; **Create workspace** dialog.
