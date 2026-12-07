@@ -70,6 +70,8 @@ Everything runs in the browser with sample data and resets on reload.
 - **Subscription:** unfollow (count updates); Chat opens Network.
 - **Members:** invite by email (validated, Member or Admin), pending invites with Revoke.
 - **Workspace settings:** rename with Save/Discard; copy workspace ID.
+- **Chat pages (Test chat, Network, Conversations):** fill the whole area beside the left menu — no page title, list on the left, chat on the right.
+- **Conversations:** inbox with search, All / Needs you / AI handled filters, unread counts, transcript, Take over / Hand back to AI, reply as yourself, Excel/PDF export (demo).
 - **Test chat:** send with Enter, typing indicator, demo replies, multiple chats, New chat, Clear.
 - **Account:** edit your name (initials update live); change password with live rule checks; turn on two-factor with a 6-digit code and get recovery codes; add and remove passkeys; add a phone with an SMS code; connect Google; sign out everywhere; delete-account confirmation (type DELETE; not actually deleted).
 - **Create avatar:** 4-step wizard for both avatar types; **Create workspace** dialog.
