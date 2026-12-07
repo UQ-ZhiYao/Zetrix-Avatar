@@ -64,8 +64,9 @@ Everything runs in the browser with sample data and resets on reload.
 - **Voice:** choose an audio file and transcript (both required), save or remove; toggle call languages.
 - **WhatsApp:** connect (pairing screen), mark as scanned, disconnect.
 - **Analytics / Settings:** pick a report date; change time zone with a live preview, use the device zone, reset to UTC; delete-avatar confirmation (not actually deleted).
-- **Marketplace:** search, category filters with counts, Following only, sort (most followed, top rated, A–Z), follow and unfollow, click a card for a preview (Esc closes); Chat opens Network.
+- **Marketplace:** gold featured banner and gold borders on featured (Avatar Zetrix) and Premium agents; search, category, Following only, sort (most followed, top rated, A–Z), follow and unfollow, click a card for a preview (Esc closes); Chat opens Network.
 - **Layout:** the top bar and the left menu stay in place while the page scrolls.
+- **Menu badges:** Network (new updates) and Followers (follow requests) show a red dot on the icon; when the menu expands, a red pill with the count appears at the right of the label.
 - **Subscription:** unfollow (count updates); Chat opens Network.
 - **Members:** invite by email (validated, Member or Admin), pending invites with Revoke.
 - **Workspace settings:** rename with Save/Discard; copy workspace ID.

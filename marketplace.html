@@ -60,7 +60,7 @@
     <nav aria-label="Workspace" class="zr-nav" style="background: #fff; border-right: 1px solid #ECECEF; padding: 12px 0; display: flex; flex-direction: column; gap: 4px; box-sizing: border-box">
       <a href="workspace.html" class="zr-item" title="Avatars" style="display: flex; align-items: center; gap: 14px; width: calc(100% - 20px); height: 40px; margin: 0 10px; padding: 0 12px; box-sizing: border-box; border: 0; border-radius: 10px; cursor: pointer; text-decoration: none; font: 500 14px Inter, sans-serif; flex: none; color: #3A3A40; background: transparent; font-weight: 500"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4"/><circle cx="9.5" cy="13.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/></svg><span class="zr-label">Avatars</span></a>
       <a href="marketplace.html" class="zr-item" title="Marketplace" aria-current="page" style="display: flex; align-items: center; gap: 14px; width: calc(100% - 20px); height: 40px; margin: 0 10px; padding: 0 12px; box-sizing: border-box; border: 0; border-radius: 10px; cursor: pointer; text-decoration: none; font: 500 14px Inter, sans-serif; flex: none; color: #B3182A; background: #FCE9EB; font-weight: 600"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12h-13z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="zr-label">Marketplace</span></a>
-      <a href="network.html" class="zr-item" title="Network" style="display: flex; align-items: center; gap: 14px; width: calc(100% - 20px); height: 40px; margin: 0 10px; padding: 0 12px; box-sizing: border-box; border: 0; border-radius: 10px; cursor: pointer; text-decoration: none; font: 500 14px Inter, sans-serif; flex: none; color: #3A3A40; background: transparent; font-weight: 500"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6"/><path d="M8.2 13.2l7.6 3.6"/></svg><span class="zr-label">Network</span></a>
+      <a href="network.html" class="zr-item" title="Network" style="display: flex; align-items: center; gap: 14px; width: calc(100% - 20px); height: 40px; margin: 0 10px; padding: 0 12px; box-sizing: border-box; border: 0; border-radius: 10px; cursor: pointer; text-decoration: none; font: 500 14px Inter, sans-serif; flex: none; color: #3A3A40; background: transparent; font-weight: 500"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6"/><path d="M8.2 13.2l7.6 3.6"/></svg><span class="zr-dot" aria-hidden="true"></span><span class="zr-label">Network</span><span class="zr-count" aria-label="3 new updates">3</span></a>
       <a href="subscription.html" class="zr-item" title="Subscription" style="display: flex; align-items: center; gap: 14px; width: calc(100% - 20px); height: 40px; margin: 0 10px; padding: 0 12px; box-sizing: border-box; border: 0; border-radius: 10px; cursor: pointer; text-decoration: none; font: 500 14px Inter, sans-serif; flex: none; color: #3A3A40; background: transparent; font-weight: 500"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 10h16"/><path d="M8 15h3"/></svg><span class="zr-label">Subscription</span></a>
       <span aria-hidden="true" style="width: calc(100% - 20px); margin: 6px 10px; height: 1px; background: #ECECEF; flex: none"></span>
       <a href="members.html" class="zr-item" title="Members" style="display: flex; align-items: center; gap: 14px; width: calc(100% - 20px); height: 40px; margin: 0 10px; padding: 0 12px; box-sizing: border-box; border: 0; border-radius: 10px; cursor: pointer; text-decoration: none; font: 500 14px Inter, sans-serif; flex: none; color: #3A3A40; background: transparent; font-weight: 500"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14a6 6 0 0 1 3.5 6"/></svg><span class="zr-label">Members</span></a>
@@ -74,6 +74,7 @@
           .mk-card{transition:transform .16s ease,box-shadow .16s ease}
           .mk-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,20,20,.10)}
                     .mk-chip:hover{border-color:#C9C9CF!important}
+          /* search */
           .mk-search:focus-within{border-color:#B3182A!important;box-shadow:0 0 0 3px rgba(179,24,42,.12)}
         </style>
         <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
@@ -81,13 +82,12 @@
             <h1 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 28px; letter-spacing: -0.02em">Marketplace</h1>
             <p style="margin: 0; font-size: 14px; color: #55555C">Discover agents from other creators. Following one adds it to this workspace’s Network and Subscription.</p>
           </div>
-          <label class="mk-search" style="width: 340px; height: 44px; padding: 0 14px; border: 1px solid #E2E2E6; border-radius: 12px; background: #fff; display: flex; align-items: center; gap: 10px; box-sizing: border-box"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6B73" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="mk-q" type="search" aria-label="Search agents" placeholder="Search agents, creators or topics" value="{{q}}" onInput="{{onQ}}" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: 400 14px Inter, sans-serif; color: #141414"></label>
         </div>
 
-        <section aria-label="Featured" style="position: relative; overflow: hidden; border-radius: 20px; background: linear-gradient(120deg, #8C1020 0%, #B3182A 55%, #D9465A 100%); color: #fff; display: flex; align-items: center; gap: 32px; padding: 32px 40px; min-height: 200px; box-sizing: border-box">
+        <section aria-label="Featured" style="position: relative; overflow: hidden; border-radius: 20px; background: linear-gradient(120deg, #6E4E0E 0%, #A67C1A 50%, #D4AF37 100%); color: #fff; border: 1px solid #E9CF7A; box-shadow: 0 0 0 4px rgba(212,175,55,.15); display: flex; align-items: center; gap: 32px; padding: 32px 40px; min-height: 200px; box-sizing: border-box">
           <span aria-hidden="true" style="position: absolute; right: -60px; top: -80px; width: 320px; height: 320px; border-radius: 50%; background: rgba(255,255,255,.08)"></span>
           <span aria-hidden="true" style="position: absolute; right: 180px; bottom: -120px; width: 260px; height: 260px; border-radius: 50%; background: rgba(255,255,255,.06)"></span>
-          <div style="width: 136px; height: 136px; flex: none; border-radius: 28px; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 18px 40px rgba(0,0,0,.25)"><img src="assets/img/avatar-mark.png" alt="" style="width: 96px; height: 96px"></div>
+          <div style="width: 136px; height: 136px; flex: none; border-radius: 28px; background: #fff; border: 3px solid #E9CF7A; display: flex; align-items: center; justify-content: center; box-shadow: 0 18px 40px rgba(0,0,0,.25)"><img src="assets/img/avatar-mark.png" alt="" style="width: 96px; height: 96px"></div>
           <div style="position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px">
             <span style="align-self: flex-start; font: 700 11px Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase; background: rgba(255,255,255,.18); padding: 5px 10px; border-radius: 999px">Featured · Official</span>
             <span style="font-family: Montserrat, sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -0.01em">Avatar Zetrix</span>
@@ -96,27 +96,26 @@
           </div>
           <div style="position: relative; display: flex; gap: 10px; flex: none">
             <button type="button" onClick="{{fZet}}" aria-pressed="{{fZetOn}}" style="height: 46px; padding: 0 18px; border-radius: 12px; border: 1px solid rgba(255,255,255,.6); background: transparent; color: #fff; font: 600 14px Inter, sans-serif; cursor: pointer">{{fZetLabel}}</button>
-            <a href="network.html" style="height: 46px; padding: 0 22px; border-radius: 12px; background: #fff; color: #B3182A; font: 700 14px Inter, sans-serif; display: inline-flex; align-items: center; text-decoration: none">Chat now</a>
+            <a href="network.html" style="height: 46px; padding: 0 22px; border-radius: 12px; background: #fff; color: #7A5A12; font: 700 14px Inter, sans-serif; display: inline-flex; align-items: center; text-decoration: none">Chat now</a>
           </div>
         </section>
 
-        <div role="tablist" aria-label="Categories" style="display: flex; gap: 8px; flex-wrap: wrap">
-            <sc-for list="{{cats}}" as="c" hint-placeholder-count="6"><button type="button" role="tab" class="mk-chip" aria-selected="{{c.on}}" onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}<span style="{{c.countStyle}}">{{c.count}}</span></button></sc-for>
-          </div>
-        <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: -6px">
-          <span style="font-size: 13px; color: #6B6B73">{{resultText}}</span>
-          <div style="display: flex; align-items: center; gap: 10px">
-            <button type="button" aria-pressed="{{onlyOn}}" onClick="{{toggleOnly}}" style="{{onlyStyle}}">Following only</button>
-            <select aria-label="Sort" value="{{sort}}" onChange="{{onSort}}" style="height: 38px; padding: 0 10px; border: 1px solid #E2E2E6; border-radius: 10px; background: #fff; font: 500 13px Inter, sans-serif; color: #141414">
-              <option value="pop">Most followed</option><option value="rate">Top rated</option><option value="az">Name A–Z</option>
-            </select>
-          </div>
+        <div style="display: flex; align-items: center; gap: 10px">
+          <label class="mk-search" style="flex: 1; min-width: 0; height: 44px; padding: 0 14px; border: 1px solid #E2E2E6; border-radius: 12px; background: #fff; display: flex; align-items: center; gap: 10px; box-sizing: border-box"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B6B73" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="mk-q" type="search" aria-label="Search agents" placeholder="Search agents, creators or topics" value="{{q}}" onInput="{{onQ}}" style="flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: 400 14px Inter, sans-serif; color: #141414"></label>
+          <select aria-label="Category" value="{{cat}}" onChange="{{onCat}}" style="height: 44px; padding: 0 12px; border: 1px solid #E2E2E6; border-radius: 12px; background: #fff; font: 500 14px Inter, sans-serif; color: #141414; cursor: pointer; min-width: 190px">
+            <option value="All">All categories</option><option value="Company">Company</option><option value="Public figure">Public figure</option><option value="Professional">Professional</option><option value="Education">Education</option><option value="Lifestyle">Lifestyle</option><option value="Social">Social</option><option value="Premium">Premium</option>
+          </select>
+          <button type="button" aria-pressed="{{onlyOn}}" onClick="{{toggleOnly}}" style="{{onlyStyle}}">Following only</button>
+          <select aria-label="Sort" value="{{sort}}" onChange="{{onSort}}" style="height: 44px; padding: 0 12px; border: 1px solid #E2E2E6; border-radius: 12px; background: #fff; font: 500 14px Inter, sans-serif; color: #141414; cursor: pointer; min-width: 150px">
+            <option value="pop">Most followed</option><option value="rate">Top rated</option><option value="az">Name A–Z</option>
+          </select>
         </div>
+        <span style="font-size: 13px; color: #6B6B73; margin-top: -8px">{{resultText}}</span>
 
         <sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><div style="padding: 56px 20px; text-align: center; background: #fff; border: 1px dashed #DADADF; border-radius: 16px; display: flex; flex-direction: column; gap: 8px; align-items: center"><span style="font-size: 16px; font-weight: 700">No agents found</span><span style="font-size: 14px; color: #6B6B73">Try another name or category.</span><button type="button" onClick="{{reset}}" style="margin-top: 6px; height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid #E2E2E6; background: #fff; font: 600 13px Inter, sans-serif; cursor: pointer">Clear filters</button></div></sc-if>
 
         <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">
-          <sc-for list="{{list}}" as="a" hint-placeholder-count="8"><article class="mk-card" style="background: #fff; border: 1px solid #ECECEF; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+          <sc-for list="{{list}}" as="a" hint-placeholder-count="8"><article class="mk-card" style="{{a.cardStyle}}">
             <div style="padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1">
               <div style="display: flex; align-items: center; gap: 12px; min-width: 0">
                 <button type="button" class="mk-img" aria-label="{{a.openLabel}}" onClick="{{a.open}}" style="position: relative; width: 56px; height: 56px; flex: none; padding: 0; border: 0; border-radius: 50%; overflow: hidden; cursor: pointer; background: #F2F2F4; box-shadow: 0 0 0 2px #fff, 0 0 0 3px #ECECEF">
