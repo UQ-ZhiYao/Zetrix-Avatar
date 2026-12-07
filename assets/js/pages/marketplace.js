@@ -27,19 +27,19 @@ class Component extends DCLogic {
     const view = (a) => {
       const on = !!st.fol[a.id];
       return { name: a.name, cat: a.cat, tag: a.tag, fol: a.fol, rating: a.rating.toFixed(1), ver: a.ver, img: a.img, photo: !!a.img, mascot: !a.img,
-        thumb: 'position:absolute;inset:0;background-image:url(' + a.img + ');' + (a.brand ? 'background-size:190% auto;background-position:50% 50%' : 'background-size:210% auto;background-position:50% 12%') + ';background-repeat:no-repeat', premium: a.cat === 'Premium', price: a.cat === 'Premium' ? 'Paid' : 'Free', on: String(on), fLabel: on ? 'Following' : 'Follow',
+        thumb: 'position:absolute;inset:0;background-image:url(' + a.img + ');' + (a.brand ? 'background-size:190% auto;background-position:50% 50%' : 'background-size:210% auto;background-position:50% 12%') + ';background-repeat:no-repeat', premium: a.cat === 'Premium', cardStyle: 'background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;' + ((a.cat === 'Premium' || a.id === 'zetrix') ? 'border:1.5px solid #D4AF37;box-shadow:0 0 0 3px rgba(212,175,55,.14);background:linear-gradient(180deg,#FFFBEF 0,#fff 70px)' : 'border:1px solid #ECECEF'), price: a.cat === 'Premium' ? 'Paid' : 'Free', on: String(on), fLabel: on ? 'Following' : 'Follow',
         fStyle: this.fBtn(on, 36), fStyleL: this.fBtn(on, 44), openLabel: 'Open ' + a.name,
         ask: a.ask.map((t) => ({ t })), toggle: () => this.tog(a), open: () => this.setState({ open: a.id }) };
     };
     const z = this.A[0], zOn = !!st.fol[z.id], cur = this.A.find((a) => a.id === st.open);
-    const chip = (on) => 'height:36px;padding:0 12px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font:600 13px Inter,sans-serif;' +
+    const chip = (on) => 'height:44px;padding:0 16px;border-radius:12px;flex:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font:600 13px Inter,sans-serif;' +
       (on ? 'border:1px solid #141414;background:#141414;color:#fff' : 'border:1px solid #E2E2E6;background:#fff;color:#3A3A40');
     return {
       q: st.q, onQ: (e) => this.setState({ q: e.target.value }),
       cats: this.CATS.map((c) => { const on = st.cat === c, n = c === 'All' ? base.length : base.filter((a) => a.cat === c).length;
-        return { label: c, count: String(n), on: String(on), style: chip(on), countStyle: 'font-size:11px;padding:1px 6px;border-radius:999px;background:' + (on ? 'rgba(255,255,255,.2)' : '#F2F2F4'), pick: () => this.setState({ cat: c }) }; }),
+        return { label: c, text: (c === 'All' ? 'All categories' : c) + ' (' + n + ')', count: String(n), on: String(on), style: chip(on), countStyle: 'font-size:11px;padding:1px 6px;border-radius:999px;background:' + (on ? 'rgba(255,255,255,.2)' : '#F2F2F4'), pick: () => this.setState({ cat: c }) }; }),
       onlyOn: String(st.only), onlyStyle: chip(st.only), toggleOnly: () => this.setState({ only: !st.only }),
-      onSort: (e) => this.setState({ sort: e.target.value }), sort: st.sort,
+      onSort: (e) => this.setState({ sort: e.target.value }), cat: st.cat, onCat: (e) => this.setState({ cat: e.target.value }), sort: st.sort,
       resultText: list.length + (list.length === 1 ? ' agent' : ' agents') + (st.cat !== 'All' ? ' in ' + st.cat : '') + (q ? ' matching “' + st.q.trim() + '”' : '') + ' · ' + Object.keys(st.fol).length + ' followed',
       none: list.length === 0, reset: () => this.setState({ q: '', cat: 'All', only: false }),
       list: list.map(view),
