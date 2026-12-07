@@ -4,7 +4,7 @@ class Component extends DCLogic {
     super(p);
     const prof = { name: 'ZYI AI Assistant', handle: 'zy-invest', description: 'ZY-Invest Client Assistant', category: 'Company', subcat: 'Finance & Accounting', archetype: 'Mysterious Minimalist', personality: 'Tech enthusiast and digital nomad who shares AI insights, travel moments, and creative experiments with an upbeat, curious tone.' };
     this.state = {
-      sec: 'profile', toast: '',
+      sec: Component._secFromHash(), toast: '',
       prof, draft: null, qOpen: false, answers: {}, qWhen: 'Completed Jul 18, 2026 · 1:43 PM',
       vis: 2, visSaved: 2, safe: 0, safePub: 0, safeIsDraft: false, safeIn: '', safeOut: '',
       files: [], duText: '', duKeep: 'Permanent',
@@ -13,6 +13,8 @@ class Component extends DCLogic {
       wa: 'idle', anDate: '2026-07-18', tz: 'UTC', tzSaved: 'UTC', del: 'idle'
     };
   }
+  static _secFromHash() { try { const h = (window.location.hash || '').slice(1); return ['profile', 'privacy', 'knowledge', 'voice', 'wa', 'an', 'settings'].includes(h) ? h : 'profile'; } catch (e) { return 'profile'; } }
+  componentDidMount() { this._onHash = () => { const h = Component._secFromHash(); if (h !== this.state.sec) this.setState({ sec: h, del: 'idle' }); }; window.addEventListener('hashchange', this._onHash); }
   say(msg) { this.setState({ toast: msg }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2600); }
   renderVals() {
     const st = this.state, sec = st.sec;
@@ -30,7 +32,7 @@ class Component extends DCLogic {
     const pill = (txt, ok) => 'font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap;' + (ok ? 'color:#1E7A4C;background:#E7F5EE' : 'color:#9A5B00;background:#FFF4DE');
     const rs = (id) => 'display:flex;align-items:center;gap:14px;width:calc(100% - 20px);height:40px;margin:0 10px;padding:0 12px;box-sizing:border-box;border:0;border-radius:10px;cursor:pointer;flex:none;font:' + (id === sec ? '600' : '500') + ' 14px Inter,sans-serif;color:' + (id === sec ? '#B3182A' : '#3A3A40') + ';background:' + (id === sec ? '#FCE9EB' : 'transparent');
     const v = {};
-    ["profile", "privacy", "knowledge", "voice", "wa", "an", "settings"].forEach((id) => { v['st_' + id] = rs(id); v['cur_' + id] = id === sec ? 'page' : 'false'; v['go_' + id] = () => this.setState({ sec: id, del: 'idle' }); v['is_' + id] = id === sec; });
+    ["profile", "privacy", "knowledge", "voice", "wa", "an", "settings"].forEach((id) => { v['st_' + id] = rs(id); v['cur_' + id] = id === sec ? 'page' : 'false'; v['go_' + id] = () => { this.setState({ sec: id, del: 'idle' }); try { history.replaceState(null, '', '#' + id); } catch (e) {} }; v['is_' + id] = id === sec; });
     const d = st.draft || st.prof;
     const upd = (k) => (e) => this.setState({ draft: Object.assign({}, st.draft, { [k]: e.target.value }) });
     let n = 0; const questions = [];
