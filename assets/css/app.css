@@ -12,6 +12,10 @@ input:focus, textarea:focus { outline: none; border-color: #B3182A !important; }
 .zr-count { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #E5484D; color: #fff; font: 700 11px Inter, sans-serif; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; opacity: 0; transition: opacity .12s ease; }
 .zr-nav:hover .zr-count, .zr-nav:focus-within .zr-count { opacity: 1; }
 .zr-nav:hover .zr-dot, .zr-nav:focus-within .zr-dot { opacity: 0; }
+/* Workspace / avatar switcher menus open aligned with the crumb icon */
+.zr-crumb { position: relative; display: flex; align-items: center; gap: 4px; }
+.zr-crumb > .zr-dd { position: static; }
+.zr-crumb > .zr-dd > .zr-menu { left: 0; }
 /* Top bar (sticky header) and left menu stay in place while the page scrolls */
 .zr-slot { position: sticky; top: 56px; align-self: flex-start; height: calc(100vh - 56px); flex: 0 0 64px; z-index: 30; }
 .zr-nav { position: absolute; top: 0; left: 0; bottom: 0; width: 64px; overflow: hidden; z-index: 30;
