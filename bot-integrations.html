@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ResearchClaw — Integrations</title>
+  <link rel="icon" type="image/png" href="assets/img/avatar-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <style>
+    body{margin:0;background:#FAFAFA}
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <template id="view">
+<div style="min-height: 100vh; font-family: Inter, system-ui, sans-serif; color: #141414; background: #FAFAFA">
+  <header style="height: 56px; background: #fff; border-bottom: 1px solid #ECECEF; display: flex; align-items: center; gap: 4px; padding: 0 16px; box-sizing: border-box; position: sticky; top: 0; z-index: 40">
+    <a href="marketplace.html" aria-label="Zetrix Avatar — Marketplace" style="display: flex; align-items: center; gap: 8px; padding: 0 6px; color: #141414; text-decoration: none">
+      <img src="assets/img/avatar-mark.png" alt="" style="width: 28px; height: 28px">
+      <span style="font-weight: 800; font-size: 16px; letter-spacing: -0.01em; white-space: nowrap">Zetrix <span style="color: #B3182A">Avatar</span></span>
+    </a>
+    <span aria-hidden="true" style="color: #D0D0D6; font-size: 20px; font-weight: 300">/</span>
+    <span class="zr-crumb"><a href="workspace.html" title="Workspace avatars" style="height: 36px; padding: 0 8px; border-radius: 8px; display: flex; align-items: center; gap: 8px; color: #141414; text-decoration: none"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#55555C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M10 21v-4h4v4"/></svg><span style="font-size: 14px; font-weight: 600">Zhi Yao Ng</span></a>
+    <a href="billing.html" title="Free plan · Billing &amp; usage" style="text-decoration: none; display: flex"><span style="font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #55555C; background: #F2F2F4; border: 1px solid #E2E2E6; padding: 2px 7px; border-radius: 6px">FREE</span></a>
+    <div class="zr-dd">
+      <button type="button" aria-haspopup="menu" aria-label="Switch or create workspace" style="height: 30px; width: 26px; padding: 0; border: 0; border-radius: 8px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A8A92" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l4-4 4 4"/><path d="M8 15l4 4 4-4"/></svg></button>
+        <div class="zr-menu" role="menu" aria-label="Workspaces">
+          <span style="display: block; padding: 8px 10px 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6B73">Switch workspace</span>
+          <a href="workspace.html" class="zr-mi" role="menuitem"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#55555C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M10 21v-4h4v4"/></svg><span style="flex: 1">Zhi Yao Ng <span style="color: #6B6B73">· Personal</span></span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B3182A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a>
+          <span aria-hidden="true" style="display: block; height: 1px; background: #F0F0F2; margin: 6px 4px"></span>
+          <a href="new-workspace.html" class="zr-mi" role="menuitem" style="color: #B3182A; font-weight: 600"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B3182A" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>New workspace</a>
+          <a href="workspace-settings.html" class="zr-mi" role="menuitem">Workspace settings</a>
+        </div>
+    </div></span>
+    <span aria-hidden="true" style="color: #D0D0D6; font-size: 20px; font-weight: 300">/</span>
+      <a href="bot-chat.html" title="Bot chat" style="height: 36px; padding: 0 8px; border-radius: 8px; display: flex; align-items: center; gap: 8px; color: #141414; text-decoration: none"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="14" height="11" rx="3"/><path d="M11 5v4"/><circle cx="8.5" cy="14.5" r="1"/><circle cx="13.5" cy="14.5" r="1"/><path d="M19.5 2.5l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z"/></svg><span style="font-size: 14px; font-weight: 600">ResearchClaw</span></a>
+      <span style="font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: #1E7A4C; background: #E7F5EE; border: 1px solid #BFE3CF; padding: 2px 7px; border-radius: 6px">RUNNING</span>
+      <div class="zr-dd">
+        <button type="button" aria-haspopup="menu" aria-label="Switch or create avatar" style="height: 30px; width: 26px; padding: 0; border: 0; border-radius: 8px; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A8A92" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l4-4 4 4"/><path d="M8 15l4 4 4-4"/></svg></button>
+        <div class="zr-menu" role="menu" aria-label="Avatars">
+          <span style="display: block; padding: 8px 10px 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #6B6B73">Switch avatar</span>
+          <a href="avatar-overview.html" class="zr-mi" role="menuitem"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#55555C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4"/><circle cx="9.5" cy="13.5" r="1"/><circle cx="14.5" cy="13.5" r="1"/></svg><span style="flex: 1">ZYI AI Assistant</span></a>
+          <span class="zr-menu-bots" style="display: block; padding: 8px 10px 4px; font: 600 11px Inter, sans-serif; letter-spacing: .06em; color: #8A8A92">AVATAR BOTS</span>
+          <a href="bot-chat.html" class="zr-mi" role="menuitem"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="14" height="11" rx="3"/><path d="M11 5v4"/><circle cx="8.5" cy="14.5" r="1"/><circle cx="13.5" cy="14.5" r="1"/><path d="M19.5 2.5l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z"/></svg><span style="flex: 1">ResearchClaw</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B3182A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></a>
+          <a href="bot-chat.html" class="zr-mi" role="menuitem"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="14" height="11" rx="3"/><path d="M11 5v4"/><circle cx="8.5" cy="14.5" r="1"/><circle cx="13.5" cy="14.5" r="1"/><path d="M19.5 2.5l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z"/></svg><span style="flex: 1">OpsClaw</span></a>
+          <span aria-hidden="true" style="display: block; height: 1px; background: #F0F0F2; margin: 6px 4px"></span>
+          <a href="create-avatar.html" class="zr-mi" role="menuitem" style="color: #B3182A; font-weight: 600"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B3182A" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>Create avatar</a>
+          <a href="create-bot.html" class="zr-mi" role="menuitem" style="color: #B3182A; font-weight: 600"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B3182A" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>Create avatar bot</a>
+          <a href="workspace.html" class="zr-mi" role="menuitem">All avatars</a>
+        </div>
+      </div>
+    <div style="flex: 1"></div>
+    <div style="height: 36px; width: 220px; margin-left: 16px; padding: 0 10px; border: 1px solid #E6E6EA; border-radius: 10px; display: flex; align-items: center; gap: 8px; box-sizing: border-box; color: #6B6B73; font-size: 13px">
+      <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B6B73" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <span style="flex: 1">Search…</span><span style="font-size: 11px; color: #8A8A92">Ctrl K</span>
+    </div>
+    <button type="button" aria-label="Help" style="width: 36px; height: 36px; margin-left: 6px; border-radius: 50%; border: 1px solid #E6E6EA; background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3A3A40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.7-2.5 2-2.5 3.5"/><path d="M12 17h.01"/></svg></button>
+    <div class="zr-dd" style="margin-left: 6px">
+      <button type="button" aria-haspopup="menu" aria-label="Account menu" style="width: 36px; height: 36px; border-radius: 50%; border: 0; background: #B3182A; color: #fff; font: 700 12px Inter, sans-serif; cursor: pointer">ZY</button>
+      <div class="zr-menu" role="menu" aria-label="Account" style="left: auto; right: 0">
+        <div style="padding: 10px 10px 8px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600; color: #141414">Zhi Yao Ng</span><span style="font-size: 12px; color: #6B6B73">you@example.com</span></div>
+        <span aria-hidden="true" style="display: block; height: 1px; background: #F0F0F2; margin: 6px 4px"></span>
+        <a href="account.html" class="zr-mi" role="menuitem">Profile</a>
+        <a href="account-security.html" class="zr-mi" role="menuitem">Security &amp; sign-in</a>
+        <span aria-hidden="true" style="display: block; height: 1px; background: #F0F0F2; margin: 6px 4px"></span>
+        <a href="index.html" class="zr-mi" role="menuitem">Sign out</a>
+      </div>
+    </div>
+  </header>
+  <div style="display: flex; min-height: calc(100vh - 56px)">
+    <div class="zr-slot">
+    <nav aria-label="Avatar bot" class="zr-nav" style="background: #fff; border-right: 1px solid #ECECEF; padding: 12px 0; display: flex; flex-direction: column; gap: 4px; box-sizing: border-box">
+      <a href="bot-chat.html" class="zr-item" title="Chat" style="display: flex; align-items: center; gap: 14px; width: calc(100% - 20px); height: 40px; margin: 0 10px; padding: 0 12px; box-sizing: border-box; border: 0; border-radius: 10px; cursor: pointer; text-decoration: none; font: 500 14px Inter, sans-serif; flex: none; color: #3A3A40; background: transparent; font-weight: 500"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5A8 8 0 1 1 21 12z"/></svg><span class="zr-label">Chat</span></a>
+      <a href="bot-skills.html" class="zr-item" title="Skills" style="display: flex; align-items: center; gap: 14px; width: calc(100% - 20px); height: 40px; margin: 0 10px; padding: 0 12px; box-sizing: border-box; border: 0; border-radius: 10px; cursor: pointer; text-decoration: none; font: 500 14px Inter, sans-serif; flex: none; color: #3A3A40; background: transparent; font-weight: 500"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M19 15l.8 1.7 1.7.8-1.7.8L19 20l-.8-1.7-1.7-.8 1.7-.8z"/></svg><span class="zr-label">Skills</span></a>
+      <a href="bot-integrations.html" class="zr-item" title="Integrations" aria-current="page" style="display: flex; align-items: center; gap: 14px; width: calc(100% - 20px); height: 40px; margin: 0 10px; padding: 0 12px; box-sizing: border-box; border: 0; border-radius: 10px; cursor: pointer; text-decoration: none; font: 500 14px Inter, sans-serif; flex: none; color: #B3182A; background: #FCE9EB; font-weight: 600"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7V3"/><path d="M15 7V3"/><path d="M6 7h12v4a6 6 0 0 1-12 0z"/><path d="M12 17v4"/></svg><span class="zr-label">Integrations</span></a>
+      <span aria-hidden="true" style="width: calc(100% - 20px); margin: 6px 10px; height: 1px; background: #ECECEF; flex: none"></span>
+      <a href="bot-settings.html" class="zr-item" title="Settings" style="display: flex; align-items: center; gap: 14px; width: calc(100% - 20px); height: 40px; margin: 0 10px; padding: 0 12px; box-sizing: border-box; border: 0; border-radius: 10px; cursor: pointer; text-decoration: none; font: 500 14px Inter, sans-serif; flex: none; color: #3A3A40; background: transparent; font-weight: 500"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M4.9 4.9l2.1 2.1"/><path d="M17 17l2.1 2.1"/><path d="M2 12h3"/><path d="M19 12h3"/><path d="M4.9 19.1L7 17"/><path d="M17 7l2.1-2.1"/></svg><span class="zr-label">Settings</span></a>
+    </nav>
+    </div>
+    <main style="flex: 1; min-width: 0; padding: 40px 40px 64px; box-sizing: border-box">
+      <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px"><div style="display: flex; flex-direction: column; gap: 6px"><h1 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 28px; letter-spacing: -0.02em">Integrations</h1><p style="margin: 0; font-size: 14px; color: #55555C">Connect accounts ResearchClaw can use for tasks. Each one can be disconnected at any time.</p></div></div>
+        <div style="background: #fff; border: 1px solid #ECECEF; border-radius: 16px; overflow: hidden">
+          <sc-for list="{{list}}" as="i" hint-placeholder-count="5"><div style="display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-top: 1px solid #F4F4F6">
+            <span style="width: 40px; height: 40px; flex: none; border-radius: 10px; background: #F2F2F4; display: flex; align-items: center; justify-content: center; font: 700 13px Inter, sans-serif; color: #3A3A40">{{i.ini}}</span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 14px">{{i.name}}</b><span style="font-size: 13px; color: #6B6B73">{{i.desc}}</span></span>
+            <sc-if value="{{i.on}}" hint-placeholder-val="{{ false }}"><span style="font: 600 11px Inter, sans-serif; padding: 3px 9px; border-radius: 999px; background: #E7F5EE; color: #1E7A4C">Connected</span></sc-if>
+            <button type="button" onClick="{{i.toggle}}" style="{{i.btnStyle}}">{{i.btn}}</button>
+          </div></sc-for>
+        </div>
+        <sc-if value="{{toastOn}}" hint-placeholder-val="{{ false }}"><div role="status" style="position: fixed; right: 24px; bottom: 24px; z-index: 80; max-width: 380px; padding: 12px 16px; border-radius: 12px; background: #141414; color: #fff; font: 500 14px Inter, sans-serif; box-shadow: 0 12px 32px rgba(20,20,20,0.25)">{{toast}}</div></sc-if>
+      </div>
+    </main>
+  </div>
+</div>
+  </template>
+
+  <script src="assets/js/dc-lite.js"></script>
+  <script src="assets/js/pages/bot-integrations.js"></script>
+</body>
+</html>
